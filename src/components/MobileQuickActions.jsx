@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, Phone, MessageSquare, Calendar, Edit3, CheckCircle, Sparkles } from 'lucide-react';
 
-export function MobileQuickActions({ isOpen, onClose, selectedLead }) {
+export function MobileQuickActions({ isOpen, onClose, selectedLead, onOpenInstantLogging }) {
   const [activeAction, setActiveAction] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
 
@@ -11,6 +11,11 @@ export function MobileQuickActions({ isOpen, onClose, selectedLead }) {
   const leadPhone = selectedLead ? selectedLead.phone : '+1 (310) 892-4102';
 
   const handleActionClick = (actionName) => {
+    if (actionName === 'Phone Call' && onOpenInstantLogging) {
+      onClose();
+      onOpenInstantLogging();
+      return;
+    }
     setActiveAction(actionName);
     setToastMessage(`Executed 1-tap ${actionName} for ${leadName}`);
     setTimeout(() => {

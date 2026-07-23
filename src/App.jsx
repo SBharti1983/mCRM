@@ -12,6 +12,12 @@ import { MobileQuickActions } from './components/MobileQuickActions';
 import { AgentSettingsModal } from './components/AgentSettingsModal';
 import { AICommandPalette } from './components/AICommandPalette';
 import { AiVoiceNoteModal } from './components/AiVoiceNoteModal';
+import { AddLeadModal } from './components/AddLeadModal';
+import { CameraModal } from './components/CameraModal';
+import { PropertyShowcaseModal } from './components/PropertyShowcaseModal';
+import { ScheduleMeetingModal } from './components/ScheduleMeetingModal';
+import { InstantFollowUpLoggingModal } from './components/InstantFollowUpLoggingModal';
+import { AiCopilotGuidedDayModal } from './components/AiCopilotGuidedDayModal';
 
 // Dedicated Mobile Responsive Components (m-prefix)
 import { MHeader } from './components/mobile/mHeader';
@@ -20,6 +26,7 @@ import { MSidebarDrawer } from './components/mobile/mSidebarDrawer';
 import { MAgentDashboard } from './components/mobile/mAgentDashboard';
 import { MPipelineBoard } from './components/mobile/mPipelineBoard';
 import { MActivityPage } from './components/mobile/mActivityPage';
+import { MFloatingActionButton } from './components/mobile/mFloatingActionButton';
 
 import { MOCK_KPIS, MOCK_STAGES, MOCK_LEADS, MOCK_ACTIVITIES } from './data/mockData';
 
@@ -30,6 +37,12 @@ export function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isVoiceNoteOpen, setIsVoiceNoteOpen] = useState(false);
+  const [isAddLeadModalOpen, setIsAddLeadModalOpen] = useState(false);
+  const [isCameraModalOpen, setIsCameraModalOpen] = useState(false);
+  const [isPropertyModalOpen, setIsPropertyModalOpen] = useState(false);
+  const [isMeetingModalOpen, setIsMeetingModalOpen] = useState(false);
+  const [isInstantLoggingOpen, setIsInstantLoggingOpen] = useState(false);
+  const [isCopilotOpen, setIsCopilotOpen] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   // 3 Theme Options: 'system' | 'dark' | 'light'
   const [themeMode, setThemeMode] = useState('system');
@@ -115,6 +128,7 @@ export function App() {
                 onSelectLead={setSelectedLead}
                 onOpenQuickActions={() => setIsQuickActionsOpen(true)}
                 onOpenVoiceNotes={() => setIsVoiceNoteOpen(true)}
+                onOpenCopilot={() => setIsCopilotOpen(true)}
               />
             )}
 
@@ -223,6 +237,7 @@ export function App() {
                   onSelectLead={setSelectedLead}
                   onOpenQuickActions={() => setIsQuickActionsOpen(true)}
                   onOpenVoiceNotes={() => setIsVoiceNoteOpen(true)}
+                  onOpenCopilot={() => setIsCopilotOpen(true)}
                 />
               )}
 
@@ -302,6 +317,7 @@ export function App() {
         isOpen={isQuickActionsOpen}
         onClose={() => setIsQuickActionsOpen(false)}
         selectedLead={selectedLead || MOCK_LEADS[0]}
+        onOpenInstantLogging={() => setIsInstantLoggingOpen(true)}
       />
 
       {/* Agent & System Settings Modal (containing Theme & AI preferences) */}
@@ -326,6 +342,54 @@ export function App() {
         isOpen={isVoiceNoteOpen}
         onClose={() => setIsVoiceNoteOpen(false)}
         leadName={selectedLead?.name || 'Rohan Verma'}
+      />
+
+      {/* Add New Lead Modal */}
+      <AddLeadModal
+        isOpen={isAddLeadModalOpen}
+        onClose={() => setIsAddLeadModalOpen(false)}
+      />
+
+      {/* Property Site Camera & Document Scanner Modal */}
+      <CameraModal
+        isOpen={isCameraModalOpen}
+        onClose={() => setIsCameraModalOpen(false)}
+      />
+
+      {/* Property Showcase & Pitchbook Modal */}
+      <PropertyShowcaseModal
+        isOpen={isPropertyModalOpen}
+        onClose={() => setIsPropertyModalOpen(false)}
+      />
+
+      {/* Schedule Client Meeting Modal */}
+      <ScheduleMeetingModal
+        isOpen={isMeetingModalOpen}
+        onClose={() => setIsMeetingModalOpen(false)}
+      />
+
+      {/* Sub-10s Instant Post-Call Outcome Logging Modal */}
+      <InstantFollowUpLoggingModal
+        isOpen={isInstantLoggingOpen}
+        onClose={() => setIsInstantLoggingOpen(false)}
+        selectedLead={selectedLead || MOCK_LEADS[0]}
+      />
+
+      {/* AI Copilot Guided Day Workflow Modal */}
+      <AiCopilotGuidedDayModal
+        isOpen={isCopilotOpen}
+        onClose={() => setIsCopilotOpen(false)}
+      />
+
+      {/* Persistent Floating Quick Action Button (+) */}
+      <MFloatingActionButton
+        forceMobileView={forceMobileView}
+        onCall={() => setIsInstantLoggingOpen(true)}
+        onVoiceNote={() => setIsVoiceNoteOpen(true)}
+        onNewLead={() => setIsAddLeadModalOpen(true)}
+        onCamera={() => setIsCameraModalOpen(true)}
+        onProperty={() => setIsPropertyModalOpen(true)}
+        onMeeting={() => setIsMeetingModalOpen(true)}
       />
     </div>
   );

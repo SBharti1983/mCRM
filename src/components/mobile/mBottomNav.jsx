@@ -66,11 +66,11 @@ export function MBottomNav({ activeTab, setActiveTab, onToggleMobileSidebar }) {
                 width: '26px',
                 height: '3px',
                 borderRadius: '0 0 3px 3px',
-                backgroundColor: '#0F172A'
+                backgroundColor: '#2563EB'
               }} />
             )}
 
-            {/* Filled Premium Dark Slate Active Pill Container */}
+            {/* Filled Premium Brand Blue Active Pill Container */}
             <div style={{
               display: 'flex',
               flexDirection: 'column',
@@ -78,8 +78,8 @@ export function MBottomNav({ activeTab, setActiveTab, onToggleMobileSidebar }) {
               justifyContent: 'center',
               padding: isActive ? '4px 14px' : '4px 8px',
               borderRadius: '12px',
-              background: isActive ? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)' : 'transparent',
-              boxShadow: isActive ? '0 4px 14px rgba(15, 23, 42, 0.3)' : 'none',
+              background: isActive ? 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)' : 'transparent',
+              boxShadow: isActive ? '0 4px 16px rgba(37, 99, 235, 0.45)' : 'none',
               transform: isActive ? 'translateY(-1px) scale(1.02)' : 'none',
               transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
             }}>

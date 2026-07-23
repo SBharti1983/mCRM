@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, PhoneCall, Monitor } from 'lucide-react';
+import { Search, Monitor } from 'lucide-react';
 
 export function MHeader({ onOpenQuickActions, forceMobileView, onToggleMobileView, onOpenCommandPalette, onOpenSettings }) {
   return (
@@ -76,24 +76,6 @@ export function MHeader({ onOpenQuickActions, forceMobileView, onToggleMobileVie
             <Monitor size={13} style={{ color: 'var(--accent)' }} />
           </button>
         )}
-
-        {/* Compact Icon-Only 1-Tap Phone Button */}
-        <button
-          onClick={onOpenQuickActions}
-          className="btn btn-primary"
-          style={{
-            width: '32px',
-            height: '32px',
-            padding: 0,
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-          title="1-Tap Quick Action Sheet"
-        >
-          <PhoneCall size={14} />
-        </button>
 
         {/* User Profile Avatar Icon */}
         <div

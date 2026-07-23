@@ -4,6 +4,7 @@ import { AnimatedNumber } from './AnimatedNumber';
 import { ProgressBar } from './ProgressBar';
 import { SparklineChart } from './SparklineChart';
 import { WhyAiExplanationModal } from './WhyAiExplanationModal';
+import { SwipeableTaskCard } from './mobile/SwipeableTaskCard';
 
 export function AIConfidenceRing({ value = 94.8, size = 20, strokeWidth = 2.5 }) {
   const radius = (size - strokeWidth) / 2;
@@ -44,8 +45,10 @@ export function AIConfidenceRing({ value = 94.8, size = 20, strokeWidth = 2.5 })
   );
 }
 
-export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpenQuickActions, onOpenVoiceNotes }) {
+export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpenQuickActions, onOpenVoiceNotes, onOpenCopilot }) {
   const [explainLead, setExplainLead] = useState(null);
+  const [isBriefingExpanded, setIsBriefingExpanded] = useState(false);
+  const [isFocusMode, setIsFocusMode] = useState(false);
   const getKpiIcon = (name) => {
     switch (name) {
       case 'Users': return <Users size={16} style={{ color: 'var(--accent)' }} />;
@@ -82,334 +85,527 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
           </div>
         </div>
 
-        {/* Page Actions: + Add Lead (Secondary White Outline) & 🎯 Recommendations (Primary Vibrant Blue) */}
-        <div className="dashboard-action-group" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+        {/* Page Actions: Focus Mode Toggle & Subdued Secondary CTAs */}
+        <div className="dashboard-action-group" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          {/* Today's Focus Mode Toggle */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '4px 10px',
+            borderRadius: '9999px',
+            backgroundColor: isFocusMode ? 'rgba(37, 99, 235, 0.12)' : 'var(--surface-card)',
+            border: isFocusMode ? '1px solid #2563EB' : '1px solid var(--border)',
+            transition: 'all 0.2s ease'
+          }}>
+            <Zap size={14} style={{ color: isFocusMode ? '#2563EB' : 'var(--text-muted)' }} />
+            <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-main)' }}>Today's Focus</span>
+            <button
+              onClick={() => setIsFocusMode(!isFocusMode)}
+              style={{
+                padding: '2px 9px',
+                borderRadius: '9999px',
+                fontSize: '11px',
+                fontWeight: 800,
+                border: 'none',
+                backgroundColor: isFocusMode ? '#2563EB' : 'var(--border)',
+                color: isFocusMode ? '#FFFFFF' : 'var(--text-muted)',
+                cursor: 'pointer',
+                boxShadow: isFocusMode ? '0 2px 8px rgba(37, 99, 235, 0.4)' : 'none',
+                transition: 'all 0.2s ease'
+              }}
+              title={isFocusMode ? "Disable Focus Mode (Show full dashboard)" : "Enable Focus Mode (Field Agent Tasks Only)"}
+            >
+              {isFocusMode ? 'ON' : 'OFF'}
+            </button>
+          </div>
+
+          <button
+            onClick={onOpenCopilot}
+            className="btn btn-secondary card-hover"
+            style={{
+              height: '34px',
+              padding: '0 12px',
+              fontSize: '12px',
+              fontWeight: 700,
+              backgroundColor: 'rgba(37, 99, 235, 0.1)',
+              color: '#2563EB',
+              border: '1px solid rgba(37, 99, 235, 0.25)',
+              borderRadius: 'var(--radius-md)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+            title="Launch Zenexa AI Copilot Guided Day Plan"
+          >
+            <Bot size={15} className="pulse-ai" />
+            <span>🤖 Start My Day</span>
+          </button>
+
           <button
             onClick={onOpenQuickActions}
             className="btn btn-secondary"
             style={{
-              height: '36px',
-              padding: '0 14px',
-              fontSize: '12.5px',
+              height: '34px',
+              padding: '0 12px',
+              fontSize: '12px',
               fontWeight: 600,
               backgroundColor: 'var(--surface-card)',
               border: '1px solid var(--border)',
               color: 'var(--text-main)',
               borderRadius: 'var(--radius-md)',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px'
             }}
           >
-            <Plus size={16} style={{ color: 'var(--text-muted)' }} />
+            <Plus size={15} style={{ color: 'var(--text-muted)' }} />
             <span>Add Lead</span>
           </button>
 
           <button
             onClick={() => onSelectLead(leads[0])}
-            className="btn btn-primary btn-ai-cta"
+            className="btn btn-secondary"
             style={{
-              height: '36px',
-              padding: '0 16px',
-              fontSize: '12.5px',
-              fontWeight: 700,
-              background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
-              boxShadow: '0 6px 20px -2px rgba(37, 99, 235, 0.4)',
-              border: '1px solid rgba(255, 255, 255, 0.25)',
+              height: '34px',
+              padding: '0 12px',
+              fontSize: '12px',
+              fontWeight: 600,
+              backgroundColor: 'var(--surface-card)',
+              border: '1px solid var(--border)',
+              color: 'var(--text-main)',
               borderRadius: 'var(--radius-md)',
-              color: '#FFFFFF',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px'
+              gap: '6px'
             }}
           >
-            <Sparkles size={16} className="sparkle-periodic" />
-            <span>🎯 Recommendations</span>
+            <Sparkles size={14} style={{ color: 'var(--accent)' }} />
+            <span>AI Recommendations</span>
           </button>
         </div>
       </div>
 
-      {/* Upgraded Context-Rich Daily Briefing Banner */}
+      {/* Compressed & Collapsible Daily Briefing Bar */}
       <div className="card-ai-highlight elevation-level-2" style={{
-        padding: 'clamp(12px, 2.5vw, 18px)',
+        padding: isBriefingExpanded ? '14px 18px' : '10px 16px',
         borderRadius: 'var(--radius-lg)',
         border: '1px solid rgba(37, 99, 235, 0.35)',
         background: 'linear-gradient(135deg, var(--surface-card) 0%, rgba(37, 99, 235, 0.08) 100%)',
-        boxShadow: '0 16px 42px -6px rgba(37, 99, 235, 0.25), 0 8px 24px -4px rgba(15, 23, 42, 0.12)',
+        boxShadow: '0 12px 30px -6px rgba(37, 99, 235, 0.2), 0 4px 16px -4px rgba(15, 23, 42, 0.12)',
         position: 'relative',
-        overflow: 'hidden'
+        transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
       }}>
-        {/* Header Row: Title, Today's Focus Badge & Top-Right Mark Complete Button */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', gap: '12px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {/* Compact Header Bar (Always Visible) */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+          <div 
+            onClick={() => setIsBriefingExpanded(!isBriefingExpanded)}
+            style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', flex: 1 }}
+          >
             <div style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: '12px',
+              width: '32px',
+              height: '32px',
+              borderRadius: '10px',
               background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
               color: '#FFFFFF',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 6px 20px rgba(37, 99, 235, 0.45)',
+              boxShadow: '0 4px 12px rgba(37, 99, 235, 0.35)',
               flexShrink: 0
             }}>
-              <Sparkles size={20} className="pulse-ai" />
+              <Sparkles size={17} className="pulse-ai" />
             </div>
 
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', margin: 0, letterSpacing: '-0.02em' }}>
-                  ⭐ Daily Briefing
-                </h3>
-                <span className="badge badge-success" style={{ fontSize: '10px', fontWeight: 700 }}>● Today's Focus</span>
-              </div>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
-                3 high-priority client actions scheduled to maximize deal velocity today.
-              </p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <h3 style={{ fontSize: '15.5px', fontWeight: 800, color: 'var(--text-main)', margin: 0, letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span>⭐ Daily Briefing</span>
+              </h3>
+              <span className="badge badge-accent" style={{ fontSize: '11px', fontWeight: 800, backgroundColor: 'rgba(37, 99, 235, 0.12)', color: '#2563EB', padding: '2px 9px', borderRadius: '9999px' }}>
+                3 Actions Today
+              </span>
             </div>
           </div>
 
-          {/* Top-Right Mark Complete Small Check Icon Button */}
-          <button
-            onClick={onOpenQuickActions}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '4px 10px',
-              fontSize: '11px',
-              fontWeight: 700,
-              borderRadius: '9999px',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              color: '#10B981',
-              border: '1px solid rgba(16, 185, 129, 0.25)',
-              cursor: 'pointer',
-              transition: 'all 0.15s ease'
-            }}
-            className="card-hover"
-            title="Mark today's briefing tasks as complete"
-          >
-            <CheckCircle size={13} />
-            <span>Mark Complete</span>
-          </button>
-        </div>
-
-        {/* 3 Focused Action Trigger Buttons (View Plan Primary | Voice Note | Email Copilot) */}
-        <div className="ai-briefing-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
-          <button
-            onClick={() => onSelectLead(leads[0])}
-            className="btn btn-primary"
-            style={{ height: '32px', padding: '0 14px', fontSize: '12px', borderRadius: 'var(--radius-md)', fontWeight: 700, background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)' }}
-          >
-            <Sparkles size={14} />
-            <span>View Plan</span>
-          </button>
-
-          <button
-            onClick={onOpenVoiceNotes || onOpenQuickActions}
-            className="btn btn-secondary"
-            style={{ height: '32px', padding: '0 12px', fontSize: '12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--surface-card)', border: '1px solid var(--border)', color: 'var(--text-main)', gap: '6px' }}
-            title="1-Click AI Site Visit Voice Note Recorder"
-          >
-            <Mic size={14} style={{ color: 'var(--accent)' }} />
-            <span>Voice Note</span>
-          </button>
-
-          <button
-            onClick={() => onSelectLead(leads[0])}
-            className="btn btn-secondary"
-            style={{ height: '32px', padding: '0 12px', fontSize: '12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--surface-card)', border: '1px solid var(--border)', color: 'var(--text-main)', gap: '6px' }}
-            title="Generate AI Email Pitch"
-          >
-            <Bot size={14} style={{ color: 'var(--accent)' }} />
-            <span>Email Copilot</span>
-          </button>
-        </div>
-
-        {/* Context-Rich Task Cards Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '10px'
-        }}>
-          {/* Task 1: Phone Call */}
-          <div
-            onClick={() => onSelectLead(leads[0])}
-            className="card-hover"
-            style={{
-              padding: '10px 14px',
-              borderRadius: 'var(--radius-md)',
-              backgroundColor: 'var(--surface-card)',
-              border: '1px solid var(--border)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-              cursor: 'pointer',
-              boxShadow: 'var(--shadow)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
-              <div style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '11px',
-                backgroundColor: 'rgba(71, 85, 105, 0.08)',
-                color: '#475569',
+          {/* SINGLE VISUALLY DOMINANT PRIMARY CTA: View Today's Plan */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button
+              onClick={() => { if (!isBriefingExpanded) setIsBriefingExpanded(true); }}
+              className="btn btn-primary"
+              style={{
+                height: '34px',
+                padding: '0 16px',
+                fontSize: '12.5px',
+                borderRadius: '9999px',
+                fontWeight: 800,
+                background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+                boxShadow: '0 6px 20px rgba(37, 99, 235, 0.45)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                color: '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0
-              }}>
-                <Phone size={24} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  📞 Call Aarav Mehta
-                </div>
-                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
-                  Today • 9:00 AM
-                </div>
-              </div>
-            </div>
+                gap: '6px'
+              }}
+            >
+              <Sparkles size={14} />
+              <span>{isBriefingExpanded ? "View Today's Plan" : "View Today's Plan →"}</span>
+            </button>
 
-            {/* Red Priority Badge */}
-            <span style={{
-              fontSize: '10px',
-              fontWeight: 800,
-              color: '#EF4444',
-              backgroundColor: 'rgba(239, 68, 68, 0.12)',
-              border: '1px solid rgba(239, 68, 68, 0.25)',
-              padding: '3px 8px',
-              borderRadius: '9999px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.04em',
-              flexShrink: 0
-            }}>
-              HIGH PRIORITY
-            </span>
-          </div>
-
-          {/* Task 2: Digital Brochure */}
-          <div
-            onClick={() => onSelectLead(leads[1])}
-            className="card-hover"
-            style={{
-              padding: '10px 14px',
-              borderRadius: 'var(--radius-md)',
-              backgroundColor: 'var(--surface-card)',
-              border: '1px solid var(--border)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-              cursor: 'pointer',
-              boxShadow: 'var(--shadow)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
-              <div style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '11px',
-                backgroundColor: 'rgba(16, 185, 129, 0.14)',
-                color: '#10B981',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0
-              }}>
-                <FileText size={24} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  📄 Send brochure to Priya
-                </div>
-                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
-                  Today • Before 11:00 AM
-                </div>
-              </div>
-            </div>
-
-            {/* Amber Action Badge */}
-            <span style={{
-              fontSize: '10px',
-              fontWeight: 800,
-              color: '#D97706',
-              backgroundColor: 'rgba(245, 158, 11, 0.12)',
-              border: '1px solid rgba(245, 158, 11, 0.25)',
-              padding: '3px 8px',
-              borderRadius: '9999px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.04em',
-              flexShrink: 0
-            }}>
-              ACTION REQUIRED
-            </span>
-          </div>
-
-          {/* Task 3: Site Visit Follow-up */}
-          <div
-            onClick={() => onSelectLead(leads[2])}
-            className="card-hover"
-            style={{
-              padding: '10px 14px',
-              borderRadius: 'var(--radius-md)',
-              backgroundColor: 'var(--surface-card)',
-              border: '1px solid var(--border)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-              cursor: 'pointer',
-              boxShadow: 'var(--shadow)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
-              <div style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '11px',
-                backgroundColor: 'rgba(139, 92, 246, 0.14)',
-                color: '#8B5CF6',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0
-              }}>
-                <Building size={24} />
-              </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  🏡 Site Visit Follow-up
-                </div>
-                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
-                  Today • Pali Hill Duplex
-                </div>
-              </div>
-            </div>
-
-            {/* Purple Site Visit Badge */}
-            <span style={{
-              fontSize: '10px',
-              fontWeight: 800,
-              color: '#8B5CF6',
-              backgroundColor: 'rgba(139, 92, 246, 0.12)',
-              border: '1px solid rgba(139, 92, 246, 0.25)',
-              padding: '3px 8px',
-              borderRadius: '9999px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.04em',
-              flexShrink: 0
-            }}>
-              SITE VISIT
-            </span>
+            <button
+              onClick={() => setIsBriefingExpanded(!isBriefingExpanded)}
+              className="btn btn-ghost"
+              style={{
+                height: '30px',
+                padding: '0 8px',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                color: 'var(--text-muted)',
+                borderRadius: '9999px'
+              }}
+              title={isBriefingExpanded ? "Collapse briefing" : "Expand briefing"}
+            >
+              {isBriefingExpanded ? 'Hide ↑' : 'Expand ↓'}
+            </button>
           </div>
         </div>
+
+        {/* Expanded Content (Visible only when tapped) */}
+        {isBriefingExpanded && (
+          <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border-light)', animation: 'slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+            <p style={{ fontSize: '12.5px', color: 'var(--text-muted)', margin: '0 0 12px 0', lineHeight: 1.45 }}>
+              3 high-priority client actions scheduled to maximize deal velocity today.
+            </p>
+
+            {/* Quick Action Trigger Buttons */}
+            <div className="ai-briefing-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px', flexWrap: 'wrap' }}>
+              <button
+                onClick={onOpenVoiceNotes || onOpenQuickActions}
+                className="btn btn-secondary"
+                style={{ height: '32px', padding: '0 12px', fontSize: '12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--surface-card)', border: '1px solid var(--border)', color: 'var(--text-main)', gap: '6px' }}
+                title="1-Click AI Site Visit Voice Note Recorder"
+              >
+                <Mic size={14} style={{ color: 'var(--accent)' }} />
+                <span>Voice Note</span>
+              </button>
+
+              <button
+                onClick={() => onSelectLead(leads[0])}
+                className="btn btn-secondary"
+                style={{ height: '32px', padding: '0 12px', fontSize: '12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--surface-card)', border: '1px solid var(--border)', color: 'var(--text-main)', gap: '6px' }}
+                title="Generate AI Email Pitch"
+              >
+                <Bot size={14} style={{ color: 'var(--accent)' }} />
+                <span>Email Copilot</span>
+              </button>
+
+              <button
+                onClick={onOpenQuickActions}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '6px 12px',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                  color: '#10B981',
+                  border: '1px solid rgba(16, 185, 129, 0.25)',
+                  cursor: 'pointer',
+                  marginLeft: 'auto'
+                }}
+              >
+                <CheckCircle size={13} />
+                <span>Mark Complete</span>
+              </button>
+            </div>
+
+            {/* Context-Rich Task Cards Grid */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '10px'
+            }}>
+              {/* Task 1: Phone Call */}
+              <div
+                onClick={() => onSelectLead(leads[0])}
+                className="card-hover"
+                style={{
+                  padding: '10px 14px',
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'var(--surface-card)',
+                  border: '1px solid var(--border)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  cursor: 'pointer',
+                  boxShadow: 'var(--shadow)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
+                  <div style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '10px',
+                    backgroundColor: 'rgba(71, 85, 105, 0.08)',
+                    color: '#475569',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0
+                  }}>
+                    <Phone size={20} />
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      📞 Call Aarav Mehta
+                    </div>
+                    <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                      Today • 9:00 AM
+                    </div>
+                  </div>
+                </div>
+
+                <span style={{
+                  fontSize: '10px',
+                  fontWeight: 800,
+                  color: '#EF4444',
+                  backgroundColor: 'rgba(239, 68, 68, 0.12)',
+                  border: '1px solid rgba(239, 68, 68, 0.25)',
+                  padding: '3px 8px',
+                  borderRadius: '9999px',
+                  textTransform: 'uppercase',
+                  flexShrink: 0
+                }}>
+                  HIGH PRIORITY
+                </span>
+              </div>
+
+              {/* Task 2: Digital Brochure */}
+              <div
+                onClick={() => onSelectLead(leads[1])}
+                className="card-hover"
+                style={{
+                  padding: '10px 14px',
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'var(--surface-card)',
+                  border: '1px solid var(--border)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  cursor: 'pointer',
+                  boxShadow: 'var(--shadow)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
+                  <div style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '10px',
+                    backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                    color: '#10B981',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0
+                  }}>
+                    <FileText size={20} />
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      📄 Send brochure to Priya
+                    </div>
+                    <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                      Today • Before 11:00 AM
+                    </div>
+                  </div>
+                </div>
+
+                <span style={{
+                  fontSize: '10px',
+                  fontWeight: 800,
+                  color: '#D97706',
+                  backgroundColor: 'rgba(245, 158, 11, 0.12)',
+                  border: '1px solid rgba(245, 158, 11, 0.25)',
+                  padding: '3px 8px',
+                  borderRadius: '9999px',
+                  textTransform: 'uppercase',
+                  flexShrink: 0
+                }}>
+                  ACTION REQUIRED
+                </span>
+              </div>
+
+              {/* Task 3: Site Visit Follow-up */}
+              <div
+                onClick={() => onSelectLead(leads[2])}
+                className="card-hover"
+                style={{
+                  padding: '10px 14px',
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'var(--surface-card)',
+                  border: '1px solid var(--border)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  cursor: 'pointer',
+                  boxShadow: 'var(--shadow)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
+                  <div style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '10px',
+                    backgroundColor: 'rgba(139, 92, 246, 0.14)',
+                    color: '#8B5CF6',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0
+                  }}>
+                    <Building size={20} />
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      🏡 Site Visit Follow-up
+                    </div>
+                    <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                      Today • Pali Hill Duplex
+                    </div>
+                  </div>
+                </div>
+
+                <span style={{
+                  fontSize: '10px',
+                  fontWeight: 800,
+                  color: '#8B5CF6',
+                  backgroundColor: 'rgba(139, 92, 246, 0.12)',
+                  border: '1px solid rgba(139, 92, 246, 0.25)',
+                  padding: '3px 8px',
+                  borderRadius: '9999px',
+                  textTransform: 'uppercase',
+                  flexShrink: 0
+                }}>
+                  SITE VISIT
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
+      {/* Focus Mode View OR Full Executive Dashboard */}
+      {isFocusMode ? (
+        /* DEDICATED FOCUS MODE VIEW (FIELD AGENTS FOCUS) */
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '4px', animation: 'fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+          {/* Focus Mode Banner */}
+          <div style={{
+            padding: '14px 18px',
+            borderRadius: 'var(--radius-lg)',
+            backgroundColor: 'rgba(37, 99, 235, 0.08)',
+            border: '1px solid rgba(37, 99, 235, 0.3)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Zap size={22} className="pulse-ai" style={{ color: '#2563EB' }} />
+              <div>
+                <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-main)' }}>⚡ Today's Focus Mode Active</div>
+                <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>KPIs & background widgets hidden. Displaying only 4 today field actions.</div>
+              </div>
+            </div>
+            <button
+              onClick={() => setIsFocusMode(false)}
+              className="btn btn-secondary"
+              style={{ height: '32px', fontSize: '11.5px', fontWeight: 700 }}
+            >
+              Exit Focus Mode
+            </button>
+          </div>
+
+          {/* Focused Task Cards Stack */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {/* Field Task 1 */}
+            <div className="card-standard card-hover elevation-level-1" style={{ padding: '18px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', backgroundColor: 'var(--surface-card)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1, minWidth: '240px' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '14px', backgroundColor: 'rgba(37, 99, 235, 0.12)', color: '#3B82F6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Phone size={24} />
+                </div>
+                <div>
+                  <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span>📞 Call Aarav Mehta</span>
+                    <span className="badge badge-error" style={{ fontSize: '10px', fontWeight: 800 }}>HIGH PRIORITY</span>
+                  </div>
+                  <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '3px' }}>
+                    09:00 AM • Follow up on digital brochure activity (Opened 4 times)
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <button onClick={onOpenQuickActions} className="btn btn-primary" style={{ height: '38px', padding: '0 16px', fontSize: '12.5px', fontWeight: 700 }}>
+                  <Phone size={15} /> Call Now
+                </button>
+                <button onClick={onOpenVoiceNotes || onOpenQuickActions} className="btn btn-secondary" style={{ height: '38px', padding: '0 12px', fontSize: '12.5px' }}>
+                  <Mic size={15} style={{ color: 'var(--accent)' }} /> Voice Note
+                </button>
+              </div>
+            </div>
+
+            {/* Field Task 2 */}
+            <div className="card-standard card-hover elevation-level-1" style={{ padding: '18px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', backgroundColor: 'var(--surface-card)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1, minWidth: '240px' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '14px', backgroundColor: 'rgba(16, 185, 129, 0.12)', color: '#10B981', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <FileText size={24} />
+                </div>
+                <div>
+                  <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span>📄 Send brochure to Priya Sharma</span>
+                    <span className="badge badge-warning" style={{ fontSize: '10px', fontWeight: 800 }}>ACTION REQUIRED</span>
+                  </div>
+                  <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '3px' }}>
+                    11:00 AM • Send Star Island Oceanfront Villa pitchbook & floorplan
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <button onClick={onOpenQuickActions} className="btn btn-primary" style={{ height: '38px', padding: '0 16px', fontSize: '12.5px', fontWeight: 700, background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)' }}>
+                  <Bot size={15} /> Send Pitch
+                </button>
+              </div>
+            </div>
+
+            {/* Field Task 3 */}
+            <div className="card-standard card-hover elevation-level-1" style={{ padding: '18px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', backgroundColor: 'var(--surface-card)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1, minWidth: '240px' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '14px', backgroundColor: 'rgba(139, 92, 246, 0.12)', color: '#8B5CF6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Building size={24} />
+                </div>
+                <div>
+                  <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span>🏡 Site Visit: Sky Villa Penthouse 12A</span>
+                    <span className="badge badge-accent" style={{ fontSize: '10px', fontWeight: 800 }}>SITE VISIT</span>
+                  </div>
+                  <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '3px' }}>
+                    02:00 PM • Client inspection with Marcus Chen ($4.5M–$6.0M budget)
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <button onClick={onOpenVoiceNotes || onOpenQuickActions} className="btn btn-primary" style={{ height: '38px', padding: '0 16px', fontSize: '12.5px', fontWeight: 700, background: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)' }}>
+                  <Mic size={15} /> Record Visit Note
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
       {/* 4 Cohesive Surface KPI Cards with Mini Sparkline Charts (2x2 Grid on Mobile) */}
       <div className="dashboard-kpi-grid" style={{
         display: 'grid',
@@ -1750,7 +1946,8 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
           </div>
         </div>
       </div>
-
+      </>
+      )}
       {/* Why AI Recommendation & Confidence Explanation Modal */}
       <WhyAiExplanationModal
         isOpen={!!explainLead}
@@ -1759,4 +1956,5 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
       />
     </div>
   );
+// Exported AgentDashboard component
 }
