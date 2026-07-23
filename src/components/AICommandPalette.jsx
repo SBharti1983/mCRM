@@ -130,18 +130,23 @@ export function AICommandPalette({ isOpen, onClose, onSelectLead, setActiveTab }
   };
 
   return (
-    <div style={{
-      position: 'fixed',
-      inset: 0,
-      zIndex: 200,
-      backgroundColor: 'rgba(0, 0, 0, 0.7)',
-      backdropFilter: 'blur(10px)',
-      display: 'flex',
-      alignItems: 'flex-start',
-      justifyContent: 'center',
-      paddingTop: '10vh',
-      animation: 'fadeIn 0.15s ease-out'
-    }}>
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 200,
+        backgroundColor: 'rgba(0, 0, 0, 0.7)',
+        backdropFilter: 'blur(10px)',
+        display: 'flex',
+        alignItems: 'flex-start',
+        justifyContent: 'center',
+        paddingTop: '10vh',
+        animation: 'fadeIn 0.15s ease-out'
+      }}
+    >
       <div style={{
         width: '100%',
         maxWidth: '640px',
@@ -190,17 +195,30 @@ export function AICommandPalette({ isOpen, onClose, onSelectLead, setActiveTab }
               <X size={16} />
             </button>
           )}
-          <kbd style={{
-            backgroundColor: 'var(--surface-card)',
-            border: '1px solid var(--border)',
-            borderRadius: '6px',
-            padding: '2px 8px',
-            fontSize: '11px',
-            fontWeight: 700,
-            color: 'var(--text-muted)'
-          }}>
-            ESC
-          </kbd>
+
+          {/* Prominent Close Button X (Primary Touch Target for Mobile) */}
+          <button
+            onClick={onClose}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '32px',
+              height: '32px',
+              borderRadius: '8px',
+              backgroundColor: '#EFF6FF',
+              border: '1px solid #BFDBFE',
+              color: '#2563EB',
+              cursor: 'pointer',
+              marginLeft: '4px',
+              flexShrink: 0,
+              boxShadow: '0 2px 6px rgba(37,99,235,0.15)',
+              transition: 'all 0.15s ease'
+            }}
+            title="Close modal"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         {/* Instant AI Response Card (If Command Executed) */}
@@ -333,7 +351,23 @@ export function AICommandPalette({ isOpen, onClose, onSelectLead, setActiveTab }
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>
-            <span>ESC Close</span>
+            <button
+              onClick={onClose}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: '#2563EB',
+                fontWeight: 700,
+                cursor: 'pointer',
+                padding: 0,
+                fontSize: '11px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2px'
+              }}
+            >
+              <X size={12} /> Close
+            </button>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--accent)' }}>
             <Sparkles size={12} />
