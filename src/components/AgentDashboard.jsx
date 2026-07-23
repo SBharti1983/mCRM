@@ -78,9 +78,6 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
               <span className="badge" style={{ fontSize: '11.5px', fontWeight: 700, backgroundColor: 'rgba(16, 185, 129, 0.1)', color: '#10B981', border: '1px solid rgba(16, 185, 129, 0.2)', padding: '2px 8px', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 💰 $28.4M Pipeline
               </span>
-              <span className="badge" style={{ fontSize: '11px', fontWeight: 700, backgroundColor: 'rgba(15, 23, 42, 0.06)', color: 'var(--text-main)', border: '1px solid var(--border)', padding: '2px 8px', borderRadius: '9999px' }}>
-                ⚡ Priority Dispatch
-              </span>
             </div>
           </div>
         </div>

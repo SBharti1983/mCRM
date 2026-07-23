@@ -59,7 +59,7 @@ export function Header({ themeMode, setThemeMode, resolvedTheme, onOpenQuickActi
       backdropFilter: 'blur(12px)'
     }}>
       {/* Left: Sidebar Collapse Toggle + Interactive AI Command Search Bar (⌘K) */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', flex: 1, maxWidth: '460px', position: 'relative' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', flex: 1, maxWidth: '620px', position: 'relative' }}>
         {onToggleSidebar && (
           <button
             onClick={onToggleSidebar}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Monitor } from 'lucide-react';
+import { Search, Monitor, HelpCircle } from 'lucide-react';
 
 export function MHeader({ onOpenQuickActions, forceMobileView, onToggleMobileView, onOpenCommandPalette, onOpenSettings }) {
   return (
@@ -38,12 +38,12 @@ export function MHeader({ onOpenQuickActions, forceMobileView, onToggleMobileVie
         </div>
       </div>
 
-      {/* Middle: Compact De-cluttered AI Search Bar (Width: 115px) */}
+      {/* Middle: Expanded AI Search Bar (Width: 185px) */}
       <div
         onClick={onOpenCommandPalette}
         style={{
           flex: 1,
-          maxWidth: '115px',
+          maxWidth: '185px',
           height: '32px',
           borderRadius: '8px',
           backgroundColor: 'var(--surface)',
@@ -63,7 +63,7 @@ export function MHeader({ onOpenQuickActions, forceMobileView, onToggleMobileVie
         </span>
       </div>
 
-      {/* Right Action Group: Compact Icon-only 1-Tap & User Profile Avatar */}
+      {/* Right Action Group: Help Icon, Exit Mobile Simulator & User Profile Avatar */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
         {/* Exit Mobile Simulator Button (Visible when forced on Desktop) */}
         {forceMobileView && (
@@ -76,6 +76,31 @@ export function MHeader({ onOpenQuickActions, forceMobileView, onToggleMobileVie
             <Monitor size={13} style={{ color: 'var(--accent)' }} />
           </button>
         )}
+
+        {/* Help Icon Button (Before User Profile Avatar) */}
+        <button
+          onClick={() => {
+            alert("Zenexa CRM Field Help: Contact support@zenexacrm.com or launch 🤖 Start My Day for AI guidance.");
+          }}
+          style={{
+            width: '32px',
+            height: '32px',
+            borderRadius: '50%',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--border)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: 'var(--text-main)',
+            cursor: 'pointer',
+            flexShrink: 0,
+            transition: 'all 0.15s ease'
+          }}
+          className="card-hover"
+          title="Help & Field Support"
+        >
+          <HelpCircle size={16} style={{ color: 'var(--accent)' }} />
+        </button>
 
         {/* User Profile Avatar Icon */}
         <div
