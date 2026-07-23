@@ -6,10 +6,11 @@ export function Header({ themeMode, setThemeMode, resolvedTheme, onOpenQuickActi
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const aiPrompts = [
-    'Ask Zenexa AI: Show high-value buyers over $5M...',
-    'Ask Zenexa AI: Generate proposal for Rohan...',
-    'Ask Zenexa AI: Schedule today\'s penthouse site viewings...',
-    'Ask Zenexa AI: Forecast Q4 closing velocity & revenue...'
+    'Ask Zenexa AI: Show deals closing this week...',
+    'Ask Zenexa AI: Find leads at risk...',
+    'Ask Zenexa AI: Summarize pipeline velocity...',
+    'Ask Zenexa AI: High-value buyers over $5M...',
+    'Ask Zenexa AI: Generate proposal for Rohan...'
   ];
 
   const [promptIndex, setPromptIndex] = useState(0);
@@ -22,7 +23,7 @@ export function Header({ themeMode, setThemeMode, resolvedTheme, onOpenQuickActi
         setPromptIndex(prev => (prev + 1) % aiPrompts.length);
         setIsFading(false);
       }, 250);
-    }, 3200);
+    }, 3000);
     return () => clearInterval(interval);
   }, []);
 
@@ -91,7 +92,7 @@ export function Header({ themeMode, setThemeMode, resolvedTheme, onOpenQuickActi
             borderRadius: 'var(--radius-md)'
           }}
         >
-          <Sparkles size={16} className="pulse-ai" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--accent)', zIndex: 2 }} />
+          <Sparkles size={16} className="pulse-ai" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#6366F1', zIndex: 2 }} />
           <input
             type="text"
             className="input-field"
@@ -106,8 +107,8 @@ export function Header({ themeMode, setThemeMode, resolvedTheme, onOpenQuickActi
               fontWeight: 600,
               borderRadius: 'var(--radius-md)',
               cursor: 'pointer',
-              border: '1px solid rgba(37, 99, 235, 0.35)',
-              boxShadow: '0 0 16px rgba(37, 99, 235, 0.10)',
+              border: '1.5px solid rgba(99, 102, 241, 0.45)',
+              boxShadow: '0 0 16px rgba(99, 102, 241, 0.18), 0 0 4px rgba(37, 99, 235, 0.25)',
               opacity: isFading ? 0.3 : 1,
               transition: 'opacity 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease'
             }}

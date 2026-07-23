@@ -17,9 +17,9 @@ export function ActivityPage({ activities, onOpenQuickActions }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-8)' }}>
       {/* Screen Header with One Primary Action */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--space-4)' }}>
+      <div className="activity-page-header" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 'var(--space-4)', flexWrap: 'wrap' }}>
         <div>
-          <h1 className="page-title">Activity Timeline & Calendar</h1>
+          <h1 className="page-title" style={{ fontSize: 'clamp(20px, 3.5vw, 28px)', fontWeight: 700, margin: 0 }}>Activity Timeline & Calendar</h1>
           <p className="secondary-text" style={{ marginTop: '4px', fontSize: 'var(--text-base)' }}>
             Track multi-channel client touchpoints (Calls, Emails, WhatsApp, Meetings) and follow-up schedules.
           </p>
@@ -33,7 +33,7 @@ export function ActivityPage({ activities, onOpenQuickActions }) {
       </div>
 
       {/* 12-Column Grid Layout: 5-Col Follow-up Calendar | 7-Col Multi-Channel Activity Timeline */}
-      <div style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: 'var(--space-6)', alignItems: 'flex-start' }}>
+      <div className="activity-page-grid" style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: 'var(--space-6)', alignItems: 'flex-start' }}>
         
         {/* Left Column: Follow-up Calendar (Today / Tomorrow / This Week) */}
         <div className="card">
@@ -179,51 +179,89 @@ export function ActivityPage({ activities, onOpenQuickActions }) {
             </button>
           </div>
 
-          {/* Activity Stream Feed Items */}
+          {/* Activity Stream Feed Items (Visual Avatars + Colored Timeline Dots + Prominent Timestamps) */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-            {filteredActivities.map((act) => (
-              <div key={act.id} className="card-hover" style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: 'var(--space-4)',
-                padding: 'var(--space-4)',
-                borderRadius: 'var(--radius-md)',
-                backgroundColor: 'var(--surface)',
-                border: '1px solid var(--border-light)',
-                cursor: 'pointer'
-              }}>
-                <div style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '10px',
-                  backgroundColor: act.type === 'whatsapp' ? 'rgba(34, 197, 94, 0.12)' : act.type === 'email' ? 'rgba(59, 130, 246, 0.12)' : 'var(--accent-light)',
+            {filteredActivities.map((act, idx) => {
+              const avatarUrls = [
+                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+                'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+                'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80',
+                'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80'
+              ];
+              const avatarImg = avatarUrls[idx % avatarUrls.length];
+              const statusDotColor = act.type === 'call' ? '#EF4444' : act.type === 'whatsapp' ? '#10B981' : act.type === 'email' ? '#2563EB' : '#8B5CF6';
+
+              return (
+                <div key={act.id} className="card-hover" style={{
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  color: act.type === 'whatsapp' ? '#16A34A' : 'var(--accent)',
-                  flexShrink: 0
+                  gap: '12px',
+                  padding: '12px 14px',
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'var(--surface)',
+                  border: '1px solid var(--border-light)',
+                  cursor: 'pointer'
                 }}>
-                  {act.type === 'meeting' && <Users size={20} />}
-                  {act.type === 'call' && <Phone size={20} />}
-                  {act.type === 'whatsapp' && <MessageSquare size={20} />}
-                  {act.type === 'email' && <Mail size={20} />}
-                </div>
-
-                <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div style={{ fontWeight: 600, fontSize: '15px', color: 'var(--text-main)' }}>{act.title}</div>
-                    <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent)' }}>{act.time}</span>
+                  {/* Lead Avatar + Colored Timeline Dot */}
+                  <div style={{ position: 'relative', flexShrink: 0 }}>
+                    <img
+                      src={avatarImg}
+                      alt={act.client}
+                      style={{
+                        width: '38px',
+                        height: '38px',
+                        borderRadius: '50%',
+                        objectFit: 'cover',
+                        border: `2px solid ${statusDotColor}`,
+                        boxShadow: `0 0 8px ${statusDotColor}40`
+                      }}
+                    />
+                    {/* Colored Timeline Dot */}
+                    <span style={{
+                      position: 'absolute',
+                      bottom: '-2px',
+                      right: '-2px',
+                      width: '12px',
+                      height: '12px',
+                      borderRadius: '50%',
+                      backgroundColor: statusDotColor,
+                      border: '2px solid var(--surface-card)',
+                      boxShadow: `0 0 6px ${statusDotColor}80`
+                    }} />
                   </div>
-                  <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                    Target Client: <strong>{act.client}</strong> • {act.location}
-                  </div>
-                </div>
 
-                <button onClick={onOpenQuickActions} className="btn btn-ghost" style={{ height: '32px', padding: '0 8px', fontSize: '11px' }}>
-                  1-Tap
-                </button>
-              </div>
-            ))}
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
+                      <div style={{ fontWeight: 800, fontSize: '14.5px', color: 'var(--text-main)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {act.title}
+                      </div>
+                      {/* Bolder, Slightly Larger Timestamp */}
+                      <span className="badge" style={{
+                        fontSize: '12.5px',
+                        fontWeight: 800,
+                        color: statusDotColor,
+                        backgroundColor: `${statusDotColor}15`,
+                        padding: '2px 8px',
+                        borderRadius: '6px',
+                        flexShrink: 0
+                      }}>
+                        {act.time}
+                      </span>
+                    </div>
+
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span>👤 {act.client}</span>
+                      <span>•</span>
+                      <span>📍 {act.location}</span>
+                    </div>
+                  </div>
+
+                  <button onClick={onOpenQuickActions} className="btn btn-ghost" style={{ height: '30px', padding: '0 10px', fontSize: '11.5px', fontWeight: 700, flexShrink: 0 }}>
+                    1-Tap
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
 

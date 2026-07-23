@@ -8,11 +8,59 @@ export function AICommandPalette({ isOpen, onClose, onSelectLead, setActiveTab }
 
   const suggestedCommands = [
     {
+      id: 'closing-this-week',
+      title: 'Show deals closing this week',
+      category: 'Pipeline Velocity',
+      icon: TrendingUp,
+      color: '#10B981',
+      action: () => {
+        setAiResponse({
+          title: '⚡ Deals Closing This Week',
+          text: '3 high-value deals are scheduled for final contract closing within 7 days:',
+          items: [
+            { name: 'Ananya Singhania ($7.5M)', stage: 'Closed Won', probability: '98%' },
+            { name: 'Priya Sharma ($8.5M)', stage: 'Negotiation', probability: '92%' },
+            { name: 'Kabir Malhotra ($4.2M)', stage: 'Closing', probability: '95%' }
+          ]
+        });
+      }
+    },
+    {
+      id: 'leads-at-risk',
+      title: 'Find leads at risk (>24h SLA response alert)',
+      category: 'AI SLA Warning',
+      icon: AlertTriangle,
+      color: '#EF4444',
+      action: () => {
+        setAiResponse({
+          title: '⚠️ AI SLA Warning & Risk Analysis',
+          text: '2 buyers have become inactive and require immediate touchpoint outreach:',
+          items: [
+            { name: 'Marcus Chen ($3.8M)', issue: 'No agent reply in 28 hours', risk: 'High' },
+            { name: 'Karan Malhotra ($2.8M)', issue: 'Downloaded PDF but no call scheduled', risk: 'Medium' }
+          ]
+        });
+      }
+    },
+    {
+      id: 'summarize-pipeline',
+      title: 'Summarize pipeline velocity & revenue forecast',
+      category: 'AI Pipeline Summary',
+      icon: Sparkles,
+      color: '#6366F1',
+      action: () => {
+        setAiResponse({
+          title: '✨ AI Executive Pipeline Summary',
+          text: 'Total Active Value: $54.5M across 28 active deals. Projected Q3 Revenue: $18.4M (114% of quota target). 12 site visits scheduled this week.'
+        });
+      }
+    },
+    {
       id: 'buyers-5m',
       title: 'Show buyers over $5M budget',
       category: 'AI Buyer Intelligence',
       icon: DollarSign,
-      color: '#10B981',
+      color: '#059669',
       action: () => {
         setAiResponse({
           title: '🤖 AI Buyer Intelligence',
@@ -27,7 +75,7 @@ export function AICommandPalette({ isOpen, onClose, onSelectLead, setActiveTab }
     },
     {
       id: 'email-followup',
-      title: 'Create follow-up email for Rohan Verma',
+      title: 'Create follow-up proposal for Rohan Verma',
       category: 'AI Copilot Generator',
       icon: Mail,
       color: '#3B82F6',
@@ -37,45 +85,6 @@ export function AICommandPalette({ isOpen, onClose, onSelectLead, setActiveTab }
           text: 'Drafted personalized WhatsApp & email tour proposal for Rohan Verma:',
           snippet: 'Hi Rohan, based on your interest in Beverly Hills penthouses, here is an exclusive private walkthrough of Sky Villa 12A ($5.25M).'
         });
-      }
-    },
-    {
-      id: 'stalled-deals',
-      title: 'Find stalled deals (>24h SLA response alert)',
-      category: 'Deal Velocity',
-      icon: AlertTriangle,
-      color: '#EF4444',
-      action: () => {
-        setAiResponse({
-          title: '⚠️ AI SLA Warning',
-          text: '2 luxury deals require immediate agent follow-up to prevent deal decay:',
-          items: [
-            { name: 'Bel Air Estate ($8.4M)', agent: 'Sarah Jenkins', idle: '28 hours idle' },
-            { name: 'Penthouse 12A ($5.25M)', agent: 'Rohan Verma', idle: '24 hours idle' }
-          ]
-        });
-      }
-    },
-    {
-      id: 'forecast-q4',
-      title: 'Forecast Q4 projected revenue model',
-      category: 'Revenue Intelligence',
-      icon: TrendingUp,
-      color: '#8B5CF6',
-      action: () => {
-        setActiveTab('pipeline');
-        onClose();
-      }
-    },
-    {
-      id: 'schedule-tours',
-      title: 'Schedule client site tours for tomorrow',
-      category: 'Activity Command',
-      icon: Calendar,
-      color: '#F59E0B',
-      action: () => {
-        setActiveTab('activity');
-        onClose();
       }
     }
   ];
@@ -138,8 +147,8 @@ export function AICommandPalette({ isOpen, onClose, onSelectLead, setActiveTab }
         maxWidth: '640px',
         backgroundColor: 'var(--surface-card)',
         borderRadius: 'var(--radius-lg)',
-        border: '1px solid rgba(37, 99, 235, 0.4)',
-        boxShadow: '0 25px 65px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(37, 99, 235, 0.2)',
+        border: '1px solid rgba(99, 102, 241, 0.45)',
+        boxShadow: '0 25px 65px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(99, 102, 241, 0.25)',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column'
@@ -153,11 +162,11 @@ export function AICommandPalette({ isOpen, onClose, onSelectLead, setActiveTab }
           gap: '12px',
           backgroundColor: 'var(--surface)'
         }}>
-          <Sparkles size={20} className="pulse-ai" style={{ color: 'var(--accent)' }} />
+          <Sparkles size={20} className="pulse-ai" style={{ color: '#6366F1' }} />
           <input
             type="text"
             autoFocus
-            placeholder="Ask Zenexa AI or search commands (e.g. 'Show buyers over $5M')..."
+            placeholder="Ask Zenexa AI (e.g. 'Show deals closing this week', 'Find leads at risk')..."
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);

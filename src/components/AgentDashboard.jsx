@@ -57,106 +57,95 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
       {/* Personalized Executive Screen Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-4)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+      <div className="dashboard-header-banner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
+        <div className="dashboard-header-left" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <div>
-            <h1 className="page-title" style={{ fontSize: '32px', fontWeight: 700, letterSpacing: '-0.025em' }}>
-              Good Morning, Rohan <span style={{ fontSize: '26px' }}>👋</span>
+            <h1 className="page-title dashboard-greeting-title" style={{ fontSize: 'clamp(20px, 3vw, 24px)', fontWeight: 800, letterSpacing: '-0.025em', margin: 0 }}>
+              Good Morning, Rohan <span style={{ fontSize: '20px' }}>👋</span>
             </h1>
-            <p className="secondary-text" style={{ marginTop: '4px', fontSize: '14px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span>12 buyers need attention today.</span>
-              <span style={{ color: 'var(--text-subtle)' }}>•</span>
-              <span className="badge badge-accent" style={{ fontSize: '11px', fontWeight: 700, padding: '2px 8px' }}>
-                ⚡ AI Priority Dispatch
+            <div className="secondary-text dashboard-greeting-sub" style={{ marginTop: '4px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <span className="badge" style={{ fontSize: '11.5px', fontWeight: 700, backgroundColor: 'rgba(239, 68, 68, 0.1)', color: '#EF4444', border: '1px solid rgba(239, 68, 68, 0.2)', padding: '2px 8px', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                🔥 12 Follow-ups
               </span>
-            </p>
-          </div>
-
-          {/* Potential Revenue KPI Card Badge */}
-          <div className="card-hover" style={{
-            padding: '8px 16px',
-            borderRadius: 'var(--radius-md)',
-            backgroundColor: 'var(--surface-card)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            boxShadow: '0 6px 20px -4px rgba(16, 185, 129, 0.15)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px'
-          }}>
-            <div style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '9px',
-              backgroundColor: 'rgba(16, 185, 129, 0.14)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#10B981'
-            }}>
-              <DollarSign size={18} />
-            </div>
-            <div>
-              <div style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Potential Revenue
-              </div>
-              <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
-                $28.4M
-              </div>
+              <span className="badge" style={{ fontSize: '11.5px', fontWeight: 700, backgroundColor: 'rgba(71, 85, 105, 0.08)', color: '#475569', border: '1px solid rgba(71, 85, 105, 0.2)', padding: '2px 8px', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                📅 3 Meetings
+              </span>
+              <span className="badge" style={{ fontSize: '11.5px', fontWeight: 700, backgroundColor: 'rgba(16, 185, 129, 0.1)', color: '#10B981', border: '1px solid rgba(16, 185, 129, 0.2)', padding: '2px 8px', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                💰 $28.4M Pipeline
+              </span>
+              <span className="badge" style={{ fontSize: '11px', fontWeight: 700, backgroundColor: 'rgba(15, 23, 42, 0.06)', color: 'var(--text-main)', border: '1px solid var(--border)', padding: '2px 8px', borderRadius: '9999px' }}>
+                ⚡ Priority Dispatch
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Page Actions: + Add Lead & 🎯 AI Recommendation */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+        {/* Page Actions: + Add Lead (Secondary White Outline) & 🎯 Recommendations (Primary Vibrant Blue) */}
+        <div className="dashboard-action-group" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <button
             onClick={onOpenQuickActions}
             className="btn btn-secondary"
-            style={{ height: 'var(--button-height)', padding: '0 var(--space-5)', fontSize: 'var(--text-base)' }}
+            style={{
+              height: '36px',
+              padding: '0 14px',
+              fontSize: '12.5px',
+              fontWeight: 600,
+              backgroundColor: 'var(--surface-card)',
+              border: '1px solid var(--border)',
+              color: 'var(--text-main)',
+              borderRadius: 'var(--radius-md)',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
           >
-            <Plus size={18} />
-            Add Lead
+            <Plus size={16} style={{ color: 'var(--text-muted)' }} />
+            <span>Add Lead</span>
           </button>
 
           <button
             onClick={() => onSelectLead(leads[0])}
-            className="btn btn-primary"
+            className="btn btn-primary btn-ai-cta"
             style={{
-              height: 'var(--button-height)',
-              padding: '0 var(--space-6)',
-              fontSize: 'var(--text-base)',
+              height: '36px',
+              padding: '0 16px',
+              fontSize: '12.5px',
+              fontWeight: 700,
               background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
-              boxShadow: '0 4px 20px rgba(37, 99, 235, 0.4)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
+              boxShadow: '0 6px 20px -2px rgba(37, 99, 235, 0.4)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
+              borderRadius: 'var(--radius-md)',
+              color: '#FFFFFF',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '10px'
+              gap: '8px'
             }}
           >
-            <Sparkles size={20} className="pulse-ai" />
-            <span>🎯 AI Recommendation</span>
+            <Sparkles size={16} className="sparkle-periodic" />
+            <span>🎯 Recommendations</span>
           </button>
         </div>
       </div>
 
-      {/* Upgraded Context-Rich AI Daily Briefing Banner */}
-      <div style={{
-        padding: '22px 24px',
-        backgroundColor: 'var(--surface-card)',
+      {/* Upgraded Context-Rich Daily Briefing Banner */}
+      <div className="card-ai-highlight elevation-level-2" style={{
+        padding: 'clamp(12px, 2.5vw, 18px)',
         borderRadius: 'var(--radius-lg)',
-        border: '1px solid rgba(37, 99, 235, 0.25)',
-        background: 'linear-gradient(135deg, var(--surface-card) 0%, rgba(37, 99, 235, 0.06) 100%)',
-        boxShadow: '0 12px 35px -8px rgba(0, 0, 0, 0.4)',
+        border: '1px solid rgba(37, 99, 235, 0.35)',
+        background: 'linear-gradient(135deg, var(--surface-card) 0%, rgba(37, 99, 235, 0.08) 100%)',
+        boxShadow: '0 16px 42px -6px rgba(37, 99, 235, 0.25), 0 8px 24px -4px rgba(15, 23, 42, 0.12)',
         position: 'relative',
         overflow: 'hidden'
       }}>
-        {/* Header Row: Title & Action Triggers */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', gap: '16px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        {/* Header Row: Title, Today's Focus Badge & Top-Right Mark Complete Button */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', gap: '12px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div style={{
-              width: '42px',
-              height: '42px',
+              width: '38px',
+              height: '38px',
               borderRadius: '12px',
               background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
               color: '#FFFFFF',
@@ -166,15 +155,15 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
               boxShadow: '0 6px 20px rgba(37, 99, 235, 0.45)',
               flexShrink: 0
             }}>
-              <Sparkles size={22} className="pulse-ai" />
+              <Sparkles size={20} className="pulse-ai" />
             </div>
 
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
-                  ⭐ AI Daily Briefing
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', margin: 0, letterSpacing: '-0.02em' }}>
+                  ⭐ Daily Briefing
                 </h3>
-                <span className="badge badge-success" style={{ fontSize: '11px', fontWeight: 700 }}>● Today's Focus</span>
+                <span className="badge badge-success" style={{ fontSize: '10px', fontWeight: 700 }}>● Today's Focus</span>
               </div>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                 3 high-priority client actions scheduled to maximize deal velocity today.
@@ -182,93 +171,125 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
             </div>
           </div>
 
-          {/* Action Trigger Buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <button
-              onClick={() => onSelectLead(leads[0])}
-              className="btn btn-primary"
-              style={{ height: '36px', padding: '0 14px', fontSize: '12px', borderRadius: 'var(--radius-md)', fontWeight: 600 }}
-            >
-              <Sparkles size={15} />
-              View Plan
-            </button>
+          {/* Top-Right Mark Complete Small Check Icon Button */}
+          <button
+            onClick={onOpenQuickActions}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '4px 10px',
+              fontSize: '11px',
+              fontWeight: 700,
+              borderRadius: '9999px',
+              backgroundColor: 'rgba(16, 185, 129, 0.1)',
+              color: '#10B981',
+              border: '1px solid rgba(16, 185, 129, 0.25)',
+              cursor: 'pointer',
+              transition: 'all 0.15s ease'
+            }}
+            className="card-hover"
+            title="Mark today's briefing tasks as complete"
+          >
+            <CheckCircle size={13} />
+            <span>Mark Complete</span>
+          </button>
+        </div>
 
-            <button
-              onClick={onOpenQuickActions}
-              className="btn btn-secondary"
-              style={{ height: '36px', padding: '0 14px', fontSize: '12px', borderRadius: 'var(--radius-md)' }}
-            >
-              <CheckCircle size={15} style={{ color: 'var(--success)' }} />
-              Mark Complete
-            </button>
+        {/* 3 Focused Action Trigger Buttons (View Plan Primary | Voice Note | Email Copilot) */}
+        <div className="ai-briefing-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
+          <button
+            onClick={() => onSelectLead(leads[0])}
+            className="btn btn-primary"
+            style={{ height: '32px', padding: '0 14px', fontSize: '12px', borderRadius: 'var(--radius-md)', fontWeight: 700, background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)' }}
+          >
+            <Sparkles size={14} />
+            <span>View Plan</span>
+          </button>
 
-            <button
-              onClick={onOpenVoiceNotes || onOpenQuickActions}
-              className="btn btn-secondary"
-              style={{ height: '36px', padding: '0 12px', fontSize: '12px', gap: '6px' }}
-              title="1-Click AI Site Visit Voice Note Recorder"
-            >
-              <Mic size={15} style={{ color: 'var(--accent)' }} />
-              <span>Voice Notes</span>
-            </button>
+          <button
+            onClick={onOpenVoiceNotes || onOpenQuickActions}
+            className="btn btn-secondary"
+            style={{ height: '32px', padding: '0 12px', fontSize: '12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--surface-card)', border: '1px solid var(--border)', color: 'var(--text-main)', gap: '6px' }}
+            title="1-Click AI Site Visit Voice Note Recorder"
+          >
+            <Mic size={14} style={{ color: 'var(--accent)' }} />
+            <span>Voice Note</span>
+          </button>
 
-            <button
-              onClick={() => onSelectLead(leads[0])}
-              className="btn btn-primary"
-              style={{ height: '36px', padding: '0 14px', fontSize: '12px', gap: '6px', background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)' }}
-              title="Generate AI Email Pitch"
-            >
-              <Bot size={15} />
-              <span>AI Email Copilot</span>
-            </button>
-          </div>
+          <button
+            onClick={() => onSelectLead(leads[0])}
+            className="btn btn-secondary"
+            style={{ height: '32px', padding: '0 12px', fontSize: '12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--surface-card)', border: '1px solid var(--border)', color: 'var(--text-main)', gap: '6px' }}
+            title="Generate AI Email Pitch"
+          >
+            <Bot size={14} style={{ color: 'var(--accent)' }} />
+            <span>Email Copilot</span>
+          </button>
         </div>
 
         {/* Context-Rich Task Cards Grid */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '12px'
+          gap: '10px'
         }}>
           {/* Task 1: Phone Call */}
           <div
             onClick={() => onSelectLead(leads[0])}
             className="card-hover"
             style={{
-              padding: '12px 16px',
+              padding: '10px 14px',
               borderRadius: 'var(--radius-md)',
               backgroundColor: 'var(--surface-card)',
               border: '1px solid var(--border)',
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'space-between',
               gap: '12px',
               cursor: 'pointer',
               boxShadow: 'var(--shadow)'
             }}
           >
-            <div style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(37, 99, 235, 0.14)',
-              color: '#3B82F6',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
+              <div style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '11px',
+                backgroundColor: 'rgba(71, 85, 105, 0.08)',
+                color: '#475569',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <Phone size={24} />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  📞 Call Aarav Mehta
+                </div>
+                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                  Today • 9:00 AM
+                </div>
+              </div>
+            </div>
+
+            {/* Red Priority Badge */}
+            <span style={{
+              fontSize: '10px',
+              fontWeight: 800,
+              color: '#EF4444',
+              backgroundColor: 'rgba(239, 68, 68, 0.12)',
+              border: '1px solid rgba(239, 68, 68, 0.25)',
+              padding: '3px 8px',
+              borderRadius: '9999px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.04em',
               flexShrink: 0
             }}>
-              <Phone size={18} />
-            </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '3px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                📞 Call Aarav Mehta
-              </div>
-              <div style={{ fontSize: '11px', color: 'var(--text-subtle)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontWeight: 700, color: '#EF4444' }}>High Priority</span>
-                <span>•</span>
-                <span>9:00 AM</span>
-              </div>
-            </div>
+              HIGH PRIORITY
+            </span>
           </div>
 
           {/* Task 2: Digital Brochure */}
@@ -276,40 +297,57 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
             onClick={() => onSelectLead(leads[1])}
             className="card-hover"
             style={{
-              padding: '12px 16px',
+              padding: '10px 14px',
               borderRadius: 'var(--radius-md)',
               backgroundColor: 'var(--surface-card)',
               border: '1px solid var(--border)',
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'space-between',
               gap: '12px',
               cursor: 'pointer',
               boxShadow: 'var(--shadow)'
             }}
           >
-            <div style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(16, 185, 129, 0.14)',
-              color: '#10B981',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
+              <div style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '11px',
+                backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                color: '#10B981',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <FileText size={24} />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  📄 Send brochure to Priya
+                </div>
+                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                  Today • Before 11:00 AM
+                </div>
+              </div>
+            </div>
+
+            {/* Amber Action Badge */}
+            <span style={{
+              fontSize: '10px',
+              fontWeight: 800,
+              color: '#D97706',
+              backgroundColor: 'rgba(245, 158, 11, 0.12)',
+              border: '1px solid rgba(245, 158, 11, 0.25)',
+              padding: '3px 8px',
+              borderRadius: '9999px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.04em',
               flexShrink: 0
             }}>
-              <FileText size={18} />
-            </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '3px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                📄 Send brochure to Priya Sharma
-              </div>
-              <div style={{ fontSize: '11px', color: 'var(--text-subtle)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontWeight: 700, color: '#F59E0B' }}>Action Required</span>
-                <span>•</span>
-                <span>Before 11:00 AM</span>
-              </div>
-            </div>
+              ACTION REQUIRED
+            </span>
           </div>
 
           {/* Task 3: Site Visit Follow-up */}
@@ -317,66 +355,84 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
             onClick={() => onSelectLead(leads[2])}
             className="card-hover"
             style={{
-              padding: '12px 16px',
+              padding: '10px 14px',
               borderRadius: 'var(--radius-md)',
               backgroundColor: 'var(--surface-card)',
               border: '1px solid var(--border)',
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'space-between',
               gap: '12px',
               cursor: 'pointer',
               boxShadow: 'var(--shadow)'
             }}
           >
-            <div style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(139, 92, 246, 0.14)',
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
+              <div style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '11px',
+                backgroundColor: 'rgba(139, 92, 246, 0.14)',
+                color: '#8B5CF6',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <Building size={24} />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  🏡 Site Visit Follow-up
+                </div>
+                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
+                  Today • Pali Hill Duplex
+                </div>
+              </div>
+            </div>
+
+            {/* Purple Site Visit Badge */}
+            <span style={{
+              fontSize: '10px',
+              fontWeight: 800,
               color: '#8B5CF6',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              backgroundColor: 'rgba(139, 92, 246, 0.12)',
+              border: '1px solid rgba(139, 92, 246, 0.25)',
+              padding: '3px 8px',
+              borderRadius: '9999px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.04em',
               flexShrink: 0
             }}>
-              <Building size={18} />
-            </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--text-main)', marginBottom: '3px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                🏡 Follow up after Rohan's site visit
-              </div>
-              <div style={{ fontSize: '11px', color: 'var(--text-subtle)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontWeight: 700, color: '#3B82F6' }}>Pali Hill Duplex</span>
-                <span>•</span>
-                <span>Due Today</span>
-              </div>
-            </div>
+              SITE VISIT
+            </span>
           </div>
         </div>
       </div>
 
-      {/* 4 Cohesive Surface KPI Cards with Mini Sparkline Charts */}
-      <div style={{
+      {/* 4 Cohesive Surface KPI Cards with Mini Sparkline Charts (2x2 Grid on Mobile) */}
+      <div className="dashboard-kpi-grid" style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(4, 1fr)',
-        gap: 'var(--space-5)'
+        gap: '12px'
       }}>
         {kpis.map((kpi, idx) => {
           const isHero = idx === 0;
           return (
             <div
               key={kpi.id}
-              className="card-hover"
+              className="card-standard card-hover elevation-level-1"
               style={{
                 backgroundColor: 'var(--surface-card)',
                 borderRadius: 'var(--radius-lg)',
-                border: '1px solid rgba(255, 255, 255, 0.03)',
+                border: '1px solid var(--border)',
+                boxShadow: 'var(--shadow-level-1)',
                 boxShadow: isHero ? '0 12px 35px -8px rgba(0, 0, 0, 0.5)' : '0 8px 25px -5px rgba(0, 0, 0, 0.3)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                height: '138px',
-                padding: '18px 20px',
+                height: '160px',
+                padding: '16px 18px',
                 transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
               }}
             >
@@ -411,9 +467,9 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
                   </div>
                 </div>
 
-                {/* Animated SVG Sparkline Area Chart */}
+                {/* Animated SVG Sparkline Area Chart (+26px Taller) */}
                 <div style={{ display: 'flex', alignItems: 'center', paddingLeft: '8px' }}>
-                  <SparklineChart data={kpi.sparkline} width={76} height={28} color="var(--accent)" />
+                  <SparklineChart data={kpi.sparkline} width={92} height={54} color="var(--accent)" />
                 </div>
               </div>
 
@@ -431,32 +487,170 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
         })}
       </div>
 
-      {/* 12-Column Grid Layout: 7-Col Hot Leads Table | 5-Col AI Assistant Panel */}
-      <div style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: 'var(--space-6)' }}>
-        
-        {/* Left Column: Recent Hot Leads (56px row height table) */}
-        <div className="card">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-5)' }}>
-            <div>
-              <h2 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-                <Flame size={20} style={{ color: 'var(--accent)' }} />
-                High-Intent Buyers (Requires Follow-up)
-              </h2>
-              <p className="secondary-text">Click any lead row to open full timeline & 1-tap actions.</p>
+      {/* Weekly Sales Funnel Widget (Compact Executive Conversion Overview) */}
+      <div className="card-standard elevation-level-1" style={{
+        backgroundColor: 'var(--surface-card)',
+        borderRadius: 'var(--radius-lg)',
+        border: '1px solid var(--border)',
+        padding: '18px 22px',
+        boxShadow: 'var(--shadow-level-1)'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
+          <div>
+            <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px', letterSpacing: '-0.02em' }}>
+              <TrendingUp size={20} style={{ color: 'var(--accent)' }} />
+              <span>Weekly Sales Funnel</span>
+            </h3>
+            <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
+              Real-time conversion pipeline from inbound buyer inquiry to closed transaction.
+            </p>
+          </div>
+          <span className="badge badge-accent" style={{ fontSize: '11px', fontWeight: 700, padding: '3px 10px' }}>
+            🎯 4.8% End-to-End Conversion
+          </span>
+        </div>
+
+        {/* 5-Stage Connected Funnel Grid */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+          gap: '12px',
+          alignItems: 'center'
+        }}>
+          {/* Stage 1: Leads */}
+          <div style={{
+            padding: '12px 14px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--border)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            position: 'relative'
+          }}>
+            <div style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              1. LEADS
             </div>
-            <span className="badge badge-accent">4 Active</span>
+            <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-main)' }}>
+              <AnimatedNumber value={42} />
+            </div>
+            <div style={{ fontSize: '11px', color: '#3B82F6', fontWeight: 600 }}>100% Inbound</div>
+            <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '3px', backgroundColor: '#3B82F6', borderRadius: '0 0 12px 12px' }} />
+          </div>
+
+          {/* Stage 2: Meetings */}
+          <div style={{
+            padding: '12px 14px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--border)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            position: 'relative'
+          }}>
+            <div style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              2. MEETINGS
+            </div>
+            <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-main)' }}>
+              <AnimatedNumber value={18} />
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>42.8% of Leads</div>
+            <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '3px', backgroundColor: '#6366F1', borderRadius: '0 0 12px 12px' }} />
+          </div>
+
+          {/* Stage 3: Site Visits */}
+          <div style={{
+            padding: '12px 14px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--border)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            position: 'relative'
+          }}>
+            <div style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              3. SITE VISITS
+            </div>
+            <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-main)' }}>
+              <AnimatedNumber value={8} />
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>44.4% of Meetings</div>
+            <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '3px', backgroundColor: '#8B5CF6', borderRadius: '0 0 12px 12px' }} />
+          </div>
+
+          {/* Stage 4: Bookings */}
+          <div style={{
+            padding: '12px 14px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--border)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            position: 'relative'
+          }}>
+            <div style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              4. BOOKINGS
+            </div>
+            <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-main)' }}>
+              <AnimatedNumber value={4} />
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600 }}>50.0% of Visits</div>
+            <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '3px', backgroundColor: '#F59E0B', borderRadius: '0 0 12px 12px' }} />
+          </div>
+
+          {/* Stage 5: Closed */}
+          <div style={{
+            padding: '12px 14px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: 'rgba(16, 185, 129, 0.08)',
+            border: '1px solid rgba(16, 185, 129, 0.3)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            position: 'relative'
+          }}>
+            <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#10B981', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              5. CLOSED
+            </div>
+            <div style={{ fontSize: '20px', fontWeight: 800, color: '#10B981' }}>
+              <AnimatedNumber value={2} />
+            </div>
+            <div style={{ fontSize: '11px', color: '#10B981', fontWeight: 700 }}>🏆 50.0% Closed</div>
+            <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '3px', backgroundColor: '#10B981', borderRadius: '0 0 12px 12px' }} />
+          </div>
+        </div>
+      </div>
+
+      {/* 12-Column Grid Layout: 7-Col Hot Leads Table | 5-Col AI Assistant Panel */}
+      <div className="dashboard-main-grid" style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: 'var(--space-6)', alignItems: 'start' }}>
+        
+        {/* Left Column: Recent Hot Leads & Today's Pipeline */}
+        <div className="dashboard-left-col" style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+          <div className="card mobile-sec-high-intent" style={{ padding: '10px 16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h2 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '18px', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
+                <Flame size={20} style={{ color: 'var(--accent)' }} />
+                <span>High-Intent Buyers (Requires Follow-up)</span>
+              </h2>
+              <span className="secondary-text" style={{ fontSize: '11px' }}>• Click row for actions</span>
+            </div>
+            <span className="badge badge-accent" style={{ fontSize: '10.5px', padding: '2px 8px' }}>4 Active</span>
           </div>
 
           {/* Pixel-Perfect CSS Grid Header & Buyer Row Architecture */}
-          <div style={{ overflowX: 'auto', width: '100%' }}>
-            <div style={{ minWidth: '820px' }}>
+          <div className="responsive-table-wrapper" style={{ width: '100%', WebkitOverflowScrolling: 'touch' }}>
+            <div className="high-intent-table-inner" style={{ width: '100%' }}>
               {/* Table Header Bar */}
-              <div style={{
+              <div className="high-intent-table-header" style={{
                 display: 'grid',
-                gridTemplateColumns: 'minmax(250px, 2fr) minmax(150px, 1fr) minmax(170px, 1.2fr) minmax(150px, 1fr) 90px',
-                padding: '12px 16px',
+                gridTemplateColumns: 'minmax(200px, 2.2fr) minmax(120px, 1.3fr) minmax(140px, 1.4fr) minmax(140px, 1.4fr) minmax(110px, 1.1fr)',
+                padding: '8px 12px',
                 borderBottom: '1px solid var(--border)',
-                fontSize: '11px',
+                fontSize: '10.5px',
                 fontWeight: 700,
                 color: 'var(--text-subtle)',
                 textTransform: 'uppercase',
@@ -465,32 +659,32 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
               }}>
                 <div>LEAD & PROPERTY</div>
                 <div>AI MATCH</div>
-                <div>NEXT MEETING</div>
+                <div className="col-next-meeting">NEXT MEETING</div>
                 <div>NEXT ACTION</div>
                 <div style={{ textAlign: 'right' }}>ACTION</div>
               </div>
 
               {/* Lead Rows Container */}
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                {leads.map((lead) => {
+              <div className="high-intent-buyer-list" style={{ display: 'flex', flexDirection: 'column' }}>
+                {leads.map((lead, idx) => {
                   const isSelected = selectedLead?.id === lead.id;
                   return (
                     <div
                       key={lead.id}
                       onClick={() => onSelectLead(lead)}
-                      className={`card-hover ${isSelected ? 'selected-row' : ''}`}
+                      className={`buyer-row-interactive high-intent-table-row ${isSelected ? 'selected-row' : ''}`}
                       style={{
                         display: 'grid',
-                        gridTemplateColumns: 'minmax(250px, 2fr) minmax(150px, 1fr) minmax(170px, 1.2fr) minmax(150px, 1fr) 90px',
+                        gridTemplateColumns: 'minmax(200px, 2.2fr) minmax(120px, 1.3fr) minmax(140px, 1.4fr) minmax(140px, 1.4fr) minmax(110px, 1.1fr)',
                         alignItems: 'center',
-                        padding: '18px 20px',
+                        padding: '8px 12px',
                         borderBottom: '1px solid var(--border-light)',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease'
                       }}
                     >
-                      {/* Col 1: Lead & Property (Avatar, Name, Company, Property) */}
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      {/* Col 1: Lead & Property (Avatar, Name, Property) */}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <div style={{ position: 'relative', flexShrink: 0 }} title={
                           lead.id === '1' || lead.id === 1
                             ? '🟢 Available'
@@ -503,8 +697,8 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
                             alt={lead.name}
                             className="row-avatar-img"
                             style={{
-                              width: '40px',
-                              height: '40px',
+                              width: '28px',
+                              height: '28px',
                               borderRadius: '50%',
                               objectFit: 'cover',
                               border: `2px solid ${
@@ -540,10 +734,6 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
                             <span>👤</span>
                             <span>{lead.name}</span>
                           </div>
-                          <div style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            <span>🏢</span>
-                            <span>{lead.company || lead.location}</span>
-                          </div>
                           <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <span>🏡</span>
                             <span>{lead.id === '1' || lead.id === 1 ? 'Sky Villa Penthouse' : lead.id === '2' || lead.id === 2 ? 'Miami Oceanfront Villa' : 'Tribeca High Loft'}</span>
@@ -551,35 +741,89 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
                         </div>
                       </div>
 
-                      {/* Col 2: Match (AI Match score & Why?) */}
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                        <span className="badge badge-success" style={{ fontWeight: 700, fontSize: '11px', padding: '3px 8px', width: 'fit-content' }}>
-                          AI Match <AnimatedNumber value={`${lead.intentScore}%`} /> (High)
+                      {/* Col 2: Match (AI Match score & Rich Interactive Tooltip) */}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-start' }}>
+                        <span className="badge badge-success" style={{ fontWeight: 700, fontSize: '11.5px', padding: '3px 9px', borderRadius: '12px', width: 'fit-content', display: 'inline-flex', alignItems: 'center', gap: '5px', backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#10B981', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
+                          <span>🟢</span>
+                          <span><AnimatedNumber value={`${lead.intentScore}%`} /> Match</span>
                         </span>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setExplainLead(lead);
-                          }}
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            color: '#3B82F6',
-                            fontSize: '11px',
-                            fontWeight: 700,
-                            cursor: 'pointer',
-                            textDecoration: 'underline',
-                            padding: 0,
-                            textAlign: 'left'
-                          }}
-                          title="Click to view why AI matched this lead"
-                        >
-                          Why?
-                        </button>
+
+                        <div className="ai-tooltip-container">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExplainLead(lead);
+                            }}
+                            style={{
+                              background: 'rgba(37, 99, 235, 0.08)',
+                              border: '1px solid rgba(37, 99, 235, 0.25)',
+                              color: '#2563EB',
+                              fontSize: '11px',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              padding: '2px 8px',
+                              borderRadius: '6px',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              transition: 'all 0.15s ease'
+                            }}
+                          >
+                            <span>✨</span>
+                            <span>View AI Reason</span>
+                          </button>
+
+                          {/* Hover Tooltip Card (Directional placement: Row 1 opens down, Row 2-4 open up) */}
+                          <div className="ai-tooltip-popup" style={{
+                            position: 'absolute',
+                            [idx === 0 ? 'top' : 'bottom']: 'calc(100% + 6px)',
+                            left: '50%',
+                            transform: 'translateX(-50%) translateY(0)',
+                            width: '230px',
+                            padding: '12px 14px',
+                            backgroundColor: '#0F172A',
+                            color: '#F8FAFC',
+                            borderRadius: '10px',
+                            border: '1px solid rgba(37, 99, 235, 0.4)',
+                            boxShadow: '0 12px 30px rgba(0, 0, 0, 0.45)',
+                            fontSize: '11.5px',
+                            lineHeight: 1.4,
+                            zIndex: 999999,
+                            pointerEvents: 'none',
+                            opacity: 0,
+                            visibility: 'hidden',
+                            transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+                          }}>
+                            <div style={{ fontWeight: 700, color: '#60A5FA', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                              <span>🤖</span> AI matched this buyer because:
+                            </div>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', color: '#CBD5E1', fontSize: '11px' }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span>• Budget fits property</span>
+                                <span style={{ color: '#10B981', fontWeight: 800 }}>+32%</span>
+                              </div>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span>• Preferred location</span>
+                                <span style={{ color: '#10B981', fontWeight: 800 }}>+28%</span>
+                              </div>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span>• Similar past inquiries</span>
+                                <span style={{ color: '#10B981', fontWeight: 800 }}>+18%</span>
+                              </div>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span>• Recent activity</span>
+                                <span style={{ color: '#10B981', fontWeight: 800 }}>+16%</span>
+                              </div>
+                            </div>
+                            <div style={{ marginTop: '8px', paddingTop: '6px', borderTop: '1px solid rgba(255, 255, 255, 0.1)', fontSize: '10px', color: '#94A3B8', textAlign: 'center' }}>
+                              Click button for full breakdown →
+                            </div>
+                          </div>
+                        </div>
                       </div>
 
-                      {/* Col 3: Meeting */}
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                      {/* Col 3: Meeting (Hidden on Mobile) */}
+                      <div className="col-next-meeting" style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700 }}>
                           {lead.id === '1' || lead.id === 1 ? (
                             <>
@@ -631,78 +875,59 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
                       </div>
 
                       {/* Col 5: Action (Default View button + Hover Quick Action Toolbar) */}
-                      <div style={{ textAlign: 'right', position: 'relative' }}>
+                      <div style={{ textAlign: 'right', position: 'relative', display: 'flex', justifyContent: 'flex-end' }}>
                         {/* Default View Link */}
-                        <div className="default-action-btn" style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                        <div className="default-action-view">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               onSelectLead(lead);
                             }}
                             className="btn btn-ghost"
-                            style={{ height: '32px', padding: '0 8px', fontSize: '12px', gap: '4px', fontWeight: 600 }}
+                            style={{ height: '30px', padding: '0 8px', fontSize: '11.5px', gap: '4px', fontWeight: 600 }}
                           >
-                            View <ChevronRight size={15} />
+                            View <ChevronRight size={14} />
                           </button>
                         </div>
 
-                        {/* Hover 1-Tap Quick Action Toolbar (📞 Call | 💬 WhatsApp | 📅 Schedule | 🎤 Note) */}
-                        <div className="hover-action-toolbar">
-                          <div style={{
-                            display: 'flex',
+                        {/* Hover Quick Action Buttons Floating Above Action Area (☎ Call | 💬 WhatsApp | 📧 Email | 📅 Schedule) */}
+                        <div
+                          className="quick-actions-on-hover"
+                          style={{
                             alignItems: 'center',
-                            gap: '3px',
-                            backgroundColor: 'var(--surface-card)',
-                            border: '1px solid var(--border)',
-                            borderRadius: 'var(--radius-md)',
-                            padding: '3px 5px',
-                            boxShadow: '0 6px 20px rgba(0,0,0,0.3)'
-                          }}>
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenQuickActions();
-                              }}
-                              className="btn btn-ghost card-hover"
-                              style={{ width: '28px', height: '28px', padding: 0, color: '#10B981' }}
-                              title="📞 Call Lead"
-                            >
-                              <Phone size={14} />
-                            </button>
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenQuickActions();
-                              }}
-                              className="btn btn-ghost card-hover"
-                              style={{ width: '28px', height: '28px', padding: 0, color: '#3B82F6' }}
-                              title="💬 Send WhatsApp Pitch"
-                            >
-                              <MessageSquare size={14} />
-                            </button>
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onOpenQuickActions();
-                              }}
-                              className="btn btn-ghost card-hover"
-                              style={{ width: '28px', height: '28px', padding: 0, color: '#8B5CF6' }}
-                              title="📅 Schedule Site Viewing"
-                            >
-                              <Calendar size={14} />
-                            </button>
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                if (onOpenVoiceNotes) onOpenVoiceNotes();
-                              }}
-                              className="btn btn-ghost card-hover"
-                              style={{ width: '28px', height: '28px', padding: 0, color: '#EF4444' }}
-                              title="🎤 Record AI Voice Note"
-                            >
-                              <Mic size={14} />
-                            </button>
-                          </div>
+                            gap: '5px',
+                            [idx === 0 ? 'top' : 'bottom']: 'calc(100% + 4px)',
+                            right: '0px'
+                          }}
+                        >
+                          <button
+                            onClick={(e) => { e.stopPropagation(); onOpenQuickActions(); }}
+                            style={{ height: '26px', padding: '0 8px', borderRadius: '6px', fontSize: '10.5px', fontWeight: 700, background: 'rgba(37, 99, 235, 0.12)', color: '#3B82F6', border: '1px solid rgba(59, 130, 246, 0.3)', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                            title="Call Buyer"
+                          >
+                            <span>☎</span> Call
+                          </button>
+                          <button
+                            onClick={(e) => { e.stopPropagation(); onOpenQuickActions(); }}
+                            style={{ height: '26px', padding: '0 8px', borderRadius: '6px', fontSize: '10.5px', fontWeight: 700, background: 'rgba(16, 185, 129, 0.12)', color: '#10B981', border: '1px solid rgba(16, 185, 129, 0.3)', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                            title="WhatsApp Message"
+                          >
+                            <span>💬</span> WhatsApp
+                          </button>
+                          <button
+                            onClick={(e) => { e.stopPropagation(); onOpenQuickActions(); }}
+                            style={{ height: '26px', padding: '0 8px', borderRadius: '6px', fontSize: '10.5px', fontWeight: 700, background: 'rgba(168, 85, 247, 0.12)', color: '#C084FC', border: '1px solid rgba(168, 85, 247, 0.3)', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                            title="Send Email"
+                          >
+                            <span>📧</span> Email
+                          </button>
+                          <button
+                            onClick={(e) => { e.stopPropagation(); onOpenQuickActions(); }}
+                            style={{ height: '26px', padding: '0 8px', borderRadius: '6px', fontSize: '10.5px', fontWeight: 700, background: 'rgba(245, 158, 11, 0.12)', color: '#FBBF24', border: '1px solid rgba(245, 158, 11, 0.3)', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                            title="Schedule Meeting"
+                          >
+                            <span>📅</span> Schedule
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -713,50 +938,269 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
           </div>
         </div>
 
-        {/* Right Column: Flagship AI Deal Matchmaker Signature Panel */}
-        <div key={selectedLead?.id || 'default'} className="card animate-property-update" style={{
-          backgroundColor: 'var(--surface-card)',
-          background: 'linear-gradient(145deg, rgba(37, 99, 235, 0.03) 0%, var(--surface-card) 100%)',
-          border: '1px solid var(--border)',
-          boxShadow: 'var(--shadow)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          position: 'relative',
-          overflow: 'hidden',
-          padding: '24px'
-        }}>
-          {/* Ambient Radial AI Glow */}
-          <div style={{
-            position: 'absolute',
-            top: '-70px',
-            right: '-70px',
-            width: '240px',
-            height: '240px',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, transparent 70%)',
-            pointerEvents: 'none'
-          }}></div>
+          {/* Today's Pipeline Widget */}
+          <div className="card-standard elevation-level-1 mobile-sec-todays-pipeline" style={{
+            marginTop: '20px',
+            padding: '20px 22px',
+            backgroundColor: 'var(--surface-card)',
+            borderRadius: 'var(--radius-lg)',
+            border: '1px solid var(--border)',
+            boxShadow: 'var(--shadow-level-1)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+              <div>
+                <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px', letterSpacing: '-0.02em' }}>
+                  <span>📊</span>
+                  <span>Today's Pipeline</span>
+                </h3>
+                <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  Active deal distribution & progression by status stage.
+                </p>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                <span className="badge badge-accent" style={{ fontSize: '11px', fontWeight: 700, padding: '4px 10px' }}>
+                  44 Active Deals
+                </span>
+                <span className="badge" style={{
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  padding: '4px 10px',
+                  backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                  color: '#10B981',
+                  border: '1px solid rgba(16, 185, 129, 0.3)'
+                }}>
+                  Expected Revenue: $6.8M
+                </span>
+              </div>
+            </div>
 
-          <div style={{ position: 'relative', zIndex: 2 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+            {/* Pipeline Stage Rows Container (Option A: Sleek Modern Unified List with Dividers) */}
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              backgroundColor: 'var(--surface)',
+              borderRadius: 'var(--radius-md)',
+              border: '1px solid var(--border)',
+              overflow: 'hidden'
+            }}>
+              {/* Stage 1: New Leads */}
+              <div
+                onClick={onOpenQuickActions}
+                className="card-hover pipeline-row-hover"
+                style={{
+                  padding: '10px 14px',
+                  borderBottom: '1px solid var(--border-light)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '14px' }}>📥</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)' }}>New Leads</span>
+                    <span style={{ fontSize: '11px', color: '#10B981', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '2px', backgroundColor: 'rgba(16, 185, 129, 0.12)', padding: '1px 6px', borderRadius: '4px' }}>
+                      ▲ +4 Today
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 800, color: '#2563EB', backgroundColor: 'rgba(37, 99, 235, 0.1)', padding: '2px 8px', borderRadius: '6px' }}>12 Deals • 27%</span>
+                    <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent)' }}>Open →</span>
+                  </div>
+                </div>
+                {/* Horizontal Progress Bar */}
+                <div style={{ width: '100%', height: '6px', backgroundColor: 'rgba(59, 130, 246, 0.12)', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ width: '67%', height: '100%', backgroundColor: '#2563EB', borderRadius: '4px', transition: 'width 0.6s ease' }} />
+                </div>
+              </div>
+
+              {/* Stage 2: Contacted */}
+              <div
+                onClick={onOpenQuickActions}
+                className="card-hover pipeline-row-hover"
+                style={{
+                  padding: '10px 14px',
+                  borderBottom: '1px solid var(--border-light)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '14px' }}>📞</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)' }}>Contacted</span>
+                    <span style={{ fontSize: '11px', color: '#10B981', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '2px', backgroundColor: 'rgba(16, 185, 129, 0.12)', padding: '1px 6px', borderRadius: '4px' }}>
+                      ▲ +6 Today
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 800, color: '#D97706', backgroundColor: 'rgba(245, 158, 11, 0.1)', padding: '2px 8px', borderRadius: '6px' }}>18 Deals • 41%</span>
+                    <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent)' }}>Open →</span>
+                  </div>
+                </div>
+                {/* Horizontal Progress Bar */}
+                <div style={{ width: '100%', height: '6px', backgroundColor: 'rgba(245, 158, 11, 0.12)', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ width: '100%', height: '100%', backgroundColor: '#F59E0B', borderRadius: '4px', transition: 'width 0.6s ease' }} />
+                </div>
+              </div>
+
+              {/* Stage 3: Site Visits */}
+              <div
+                onClick={onOpenQuickActions}
+                className="card-hover pipeline-row-hover"
+                style={{
+                  padding: '10px 14px',
+                  borderBottom: '1px solid var(--border-light)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '14px' }}>🏡</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)' }}>Site Visits</span>
+                    <span style={{ fontSize: '11px', color: '#EF4444', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '2px', backgroundColor: 'rgba(239, 68, 68, 0.12)', padding: '1px 6px', borderRadius: '4px' }}>
+                      ▼ -2 Yesterday
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 800, color: '#EA580C', backgroundColor: 'rgba(249, 115, 22, 0.1)', padding: '2px 8px', borderRadius: '6px' }}>8 Deals • 18%</span>
+                    <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent)' }}>Open →</span>
+                  </div>
+                </div>
+                {/* Horizontal Progress Bar */}
+                <div style={{ width: '100%', height: '6px', backgroundColor: 'rgba(249, 115, 22, 0.12)', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ width: '44%', height: '100%', backgroundColor: '#EA580C', borderRadius: '4px', transition: 'width 0.6s ease' }} />
+                </div>
+              </div>
+
+              {/* Stage 4: Negotiation */}
+              <div
+                onClick={onOpenQuickActions}
+                className="card-hover pipeline-row-hover"
+                style={{
+                  padding: '10px 14px',
+                  borderBottom: '1px solid var(--border-light)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '14px' }}>🤝</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)' }}>Negotiation</span>
+                    <span style={{ fontSize: '11px', color: '#10B981', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '2px', backgroundColor: 'rgba(16, 185, 129, 0.12)', padding: '1px 6px', borderRadius: '4px' }}>
+                      ▲ +1 Today
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '12.5px', fontWeight: 800, color: '#059669', backgroundColor: 'rgba(16, 185, 129, 0.1)', padding: '2px 8px', borderRadius: '6px' }}>4 Deals • 9%</span>
+                    <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--accent)' }}>Open →</span>
+                  </div>
+                </div>
+                {/* Horizontal Progress Bar */}
+                <div style={{ width: '100%', height: '6px', backgroundColor: 'rgba(16, 185, 129, 0.12)', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ width: '22%', height: '100%', backgroundColor: '#059669', borderRadius: '4px', transition: 'width 0.6s ease' }} />
+                </div>
+              </div>
+
+              {/* Stage 5: Closed */}
+              <div
+                onClick={onOpenQuickActions}
+                className="card-hover pipeline-row-hover"
+                style={{
+                  padding: '10px 14px',
+                  backgroundColor: 'rgba(139, 92, 246, 0.04)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '14px' }}>🎉</span>
+                    <span style={{ fontSize: '13.5px', fontWeight: 700, color: '#7C3AED' }}>Closed</span>
+                    <span style={{ fontSize: '11px', color: '#10B981', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '2px', backgroundColor: 'rgba(16, 185, 129, 0.12)', padding: '1px 6px', borderRadius: '4px' }}>
+                      ▲ +2 Closed
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontSize: '12.5px', fontWeight: 800, color: '#7C3AED', backgroundColor: 'rgba(139, 92, 246, 0.12)', padding: '2px 8px', borderRadius: '6px' }}>2 Deals • 5%</span>
+                    <span style={{ fontSize: '11px', fontWeight: 600, color: '#7C3AED' }}>Open →</span>
+                  </div>
+                </div>
+                {/* Horizontal Progress Bar */}
+                <div style={{ width: '100%', height: '6px', backgroundColor: 'rgba(139, 92, 246, 0.15)', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ width: '11%', height: '100%', backgroundColor: '#7C3AED', borderRadius: '4px', transition: 'width 0.6s ease' }} />
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Executive Overall Conversion Metric */}
+            <div style={{
+              marginTop: '14px',
+              padding: '10px 14px',
+              borderRadius: 'var(--radius-md)',
+              backgroundColor: 'var(--surface)',
+              border: '1px dashed var(--border)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between'
+            }}>
+              <div>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-main)' }}>Overall Pipeline Conversion</div>
+                <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '1px' }}>End-to-End conversion efficiency</div>
+              </div>
+              <span className="badge badge-success" style={{ fontSize: '13px', fontWeight: 800, padding: '4px 10px' }}>
+                34.2%
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: AI Insights Card & Property Widget Card */}
+        <div className="dashboard-right-col" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          {/* Right Card 1: AI Insights */}
+          <div className="card-standard elevation-level-1 mobile-sec-ai-insights" style={{
+            backgroundColor: 'var(--surface-card)',
+            borderRadius: 'var(--radius-lg)',
+            border: '1px solid var(--border)',
+            padding: '16px',
+            boxShadow: 'var(--shadow-level-1)',
+            width: '100%',
+            boxSizing: 'border-box'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
                 <div style={{
-                  width: '42px',
-                  height: '42px',
-                  borderRadius: '12px',
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
                   background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
                   color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 6px 20px rgba(37, 99, 235, 0.45)'
+                  boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)'
                 }}>
-                  <Sparkles size={22} className="pulse-ai" />
+                  <Sparkles size={20} className="pulse-ai" />
                 </div>
                 <div>
-                  <h3 className="card-title" style={{ fontSize: '18px', color: 'var(--text-main)', fontWeight: 600 }}>AI Deal Matchmaker</h3>
-                  <span className="caption-text" style={{ color: 'var(--accent)', fontWeight: 600 }}>Instant Buyer-to-Listing Pairing</span>
+                  <h3 className="card-title" style={{ fontSize: '18px', color: 'var(--text-main)', fontWeight: 800, letterSpacing: '-0.02em' }}>AI Insights</h3>
+                  <span className="caption-text" style={{ color: 'var(--accent)', fontWeight: 600 }}>Real-Time Priority Intelligence</span>
                 </div>
               </div>
               <span className="badge badge-success" style={{ fontWeight: 700, fontSize: '10px', padding: '3px 10px' }}>
@@ -764,232 +1208,306 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
               </span>
             </div>
 
-            {/* Signature Property Match Card with Hover Zoom */}
-            <div style={{
-              borderRadius: 'var(--radius-md)',
-              backgroundColor: 'var(--surface)',
-              border: '1px solid var(--border)',
-              overflow: 'hidden',
-              marginBottom: '20px',
-              boxShadow: '0 12px 35px rgba(0, 0, 0, 0.35)'
-            }}>
-              {/* 200px Hero Listing Thumbnail Image with Smooth Hover Zoom */}
-              <div style={{ position: 'relative', height: '200px', overflow: 'hidden', cursor: 'pointer' }}>
-                <img
-                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80"
-                  alt="Sky Villa Penthouse"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }}
-                  className="card-hover-image"
-                />
+            {/* AI Insights Direct List Items */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '10px 12px',
+                borderRadius: '10px',
+                backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                border: '1px solid rgba(16, 185, 129, 0.25)'
+              }}>
                 <div style={{
-                  position: 'absolute',
-                  top: '14px',
-                  left: '14px',
-                  backgroundColor: 'rgba(15, 23, 42, 0.88)',
-                  backdropFilter: 'blur(8px)',
-                  padding: '6px 14px',
-                  borderRadius: 'var(--radius-full)',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  color: '#16A34A',
-                  border: '1px solid rgba(22, 163, 74, 0.3)',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.4)'
-                }}>
-                  94% AI MATCH ★★★★★
-                </div>
-                <div style={{
-                  position: 'absolute',
-                  bottom: '14px',
-                  right: '14px',
-                  backgroundColor: 'var(--accent)',
+                  width: '22px',
+                  height: '22px',
+                  borderRadius: '50%',
+                  backgroundColor: '#10B981',
                   color: '#FFFFFF',
-                  padding: '6px 16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                  fontSize: '11px',
+                  flexShrink: 0
+                }}>✓</div>
+                <div>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)' }}>
+                    4 buyers likely to convert
+                  </div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '1px' }}>
+                    Passed 90%+ purchase intent score.
+                  </div>
+                </div>
+              </div>
+
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '10px 12px',
+                borderRadius: '10px',
+                backgroundColor: 'rgba(71, 85, 105, 0.06)',
+                border: '1px solid rgba(71, 85, 105, 0.2)'
+              }}>
+                <div style={{
+                  width: '22px',
+                  height: '22px',
+                  borderRadius: '50%',
+                  backgroundColor: '#475569',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                  fontSize: '11px',
+                  flexShrink: 0
+                }}>✓</div>
+                <div>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)' }}>
+                    2 cold leads reactivated
+                  </div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '1px' }}>
+                    Re-engaged with luxury property brochure.
+                  </div>
+                </div>
+              </div>
+
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '10px 12px',
+                borderRadius: '10px',
+                backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                border: '1px solid rgba(245, 158, 11, 0.25)'
+              }}>
+                <div style={{
+                  width: '22px',
+                  height: '22px',
+                  borderRadius: '50%',
+                  backgroundColor: '#F59E0B',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                  fontSize: '11px',
+                  flexShrink: 0
+                }}>✓</div>
+                <div>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)' }}>
+                    Recommend Site Visit
+                  </div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '1px' }}>
+                    Aarav Mehta at Sky Villa Penthouse.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Card 2: Property Widget (100% Full Column Width) */}
+          <div key={selectedLead?.id || 'default'} className="card-standard elevation-level-1 animate-property-update mobile-sec-property-match" style={{
+            backgroundColor: 'var(--surface-card)',
+            background: 'linear-gradient(145deg, rgba(37, 99, 235, 0.03) 0%, var(--surface-card) 100%)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius-lg)',
+            boxShadow: 'var(--shadow-level-1)',
+            position: 'relative',
+            overflow: 'hidden',
+            width: '100%'
+          }}>
+            {/* Ambient Radial AI Glow */}
+            <div style={{
+              position: 'absolute',
+              top: '-70px',
+              right: '-70px',
+              width: '240px',
+              height: '240px',
+              borderRadius: '50%',
+              background: 'radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, transparent 70%)',
+              pointerEvents: 'none',
+              zIndex: 1
+            }}></div>
+
+            {/* 260px Large Hero Property Listing Image (Edge-to-Edge Visual Showcase) */}
+            <div style={{ position: 'relative', height: '260px', overflow: 'hidden', cursor: 'pointer', zIndex: 2 }}>
+              <img
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
+                alt="Sky Villa Penthouse"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }}
+                className="card-hover-image"
+              />
+              {/* Top-Left AI Match Badge */}
+              <div style={{
+                position: 'absolute',
+                top: '14px',
+                left: '14px',
+                backgroundColor: 'rgba(15, 23, 42, 0.88)',
+                backdropFilter: 'blur(8px)',
+                padding: '6px 14px',
+                borderRadius: '9999px',
+                fontSize: '12px',
+                fontWeight: 800,
+                color: '#10B981',
+                border: '1px solid rgba(16, 185, 129, 0.4)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.3)'
+              }}>
+                <span>🟢</span> 94% Match ★★★★★
+              </div>
+
+              {/* Bottom-Right Price Highlight */}
+              <div style={{
+                position: 'absolute',
+                bottom: '14px',
+                right: '14px',
+                background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+                color: '#FFFFFF',
+                padding: '6px 16px',
+                borderRadius: 'var(--radius-md)',
+                fontSize: '17px',
+                fontWeight: 800,
+                boxShadow: '0 6px 20px rgba(37, 99, 235, 0.45)',
+                border: '1px solid rgba(255, 255, 255, 0.3)'
+              }}>
+                $5,250,000
+              </div>
+            </div>
+
+            {/* Rich Listing Metadata: Title, Location, Features & CTA */}
+            <div style={{ padding: '20px', position: 'relative', zIndex: 2 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
+                <h4 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', margin: 0, letterSpacing: '-0.02em' }}>
+                  🏡 Sky Villa Penthouse 12A
+                </h4>
+                <span className="badge badge-accent" style={{ fontSize: '11px', fontWeight: 700, padding: '3px 9px' }}>6.8% Cap Rate</span>
+              </div>
+
+              {/* Location & Specs Feature Badges */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-subtle)', margin: '8px 0 12px 0', flexWrap: 'wrap' }}>
+                <span className="badge" style={{ backgroundColor: 'rgba(15, 23, 42, 0.05)', color: 'var(--text-main)', fontWeight: 600, padding: '3px 8px' }}>
+                  📍 Beverly Hills Crest
+                </span>
+                <span className="badge" style={{ backgroundColor: 'rgba(37, 99, 235, 0.08)', color: '#2563EB', fontWeight: 700, padding: '3px 8px' }}>
+                  🛏 4 Beds
+                </span>
+                <span className="badge" style={{ backgroundColor: 'rgba(37, 99, 235, 0.08)', color: '#2563EB', fontWeight: 700, padding: '3px 8px' }}>
+                  🛁 5.5 Baths
+                </span>
+                <span className="badge" style={{ backgroundColor: 'rgba(16, 185, 129, 0.08)', color: '#10B981', fontWeight: 700, padding: '3px 8px' }}>
+                  📐 6,200 sqft
+                </span>
+              </div>
+
+              {/* Matched Buyer Context */}
+              <p style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '16px', lineHeight: 1.45 }}>
+                Matched with <strong>Rohan Verma</strong> ($4.5M–$6.0M budget, wants private pool & high ceilings).
+              </p>
+
+              {/* Full Width Primary CTA Button */}
+              <button
+                onClick={onOpenQuickActions}
+                className="btn btn-primary"
+                style={{
+                  width: '100%',
+                  height: '42px',
+                  padding: '0 16px',
+                  fontSize: '13.5px',
                   borderRadius: 'var(--radius-md)',
-                  fontSize: '16px',
                   fontWeight: 700,
-                  boxShadow: '0 6px 18px rgba(37, 99, 235, 0.5)'
-                }}>
-                  $5,250,000
-                </div>
-              </div>
-
-              {/* Rich Listing Metadata with Generous Breathing Room */}
-              <div style={{ padding: '20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <h4 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-main)' }}>
-                    🏡 Sky Villa Penthouse 12A
-                  </h4>
-                  <span className="badge badge-accent" style={{ fontSize: '11px', fontWeight: 600 }}>6.8% Cap Rate</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '13px', color: 'var(--text-subtle)', margin: '6px 0 12px 0', flexWrap: 'wrap' }}>
-                  <span>Beverly Hills Crest</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600, color: 'var(--text-main)' }}>
-                    🛏 4 Beds
-                  </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600, color: 'var(--text-main)' }}>
-                    🛁 5.5 Baths
-                  </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600, color: 'var(--text-main)' }}>
-                    📐 6,200 sqft
-                  </span>
-                </div>
-                <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '18px', lineHeight: 1.45 }}>
-                  Matched with <strong>Rohan Verma</strong> ($4.5M–$6.0M budget, wants private pool & high ceilings).
-                </p>
-
-                <button
-                  onClick={onOpenQuickActions}
-                  className="btn btn-primary"
-                  style={{ width: '100%', height: '44px', fontSize: '14px', borderRadius: 'var(--radius-md)', fontWeight: 600 }}
-                >
-                  <MessageSquare size={16} />
-                  Send WhatsApp Pitch & Video Tour
-                </button>
-              </div>
-            </div>
-
-            {/* Quick Action Buttons list */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-              <div className="caption-text" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.05em' }}>ONE-TAP AGENT SHORTCUTS</div>
-              <button
-                onClick={onOpenQuickActions}
-                className="btn card-hover"
-                style={{
-                  justify: 'flex-start',
-                  height: '42px',
-                  backgroundColor: 'var(--surface-card)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text-main)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '0 14px',
-                  gap: '10px',
-                  boxShadow: 'var(--shadow)'
-                }}
-              >
-                <Phone size={16} style={{ color: 'var(--accent)' }} />
-                <span style={{ fontWeight: 600, fontSize: '13px' }}>Call Top Prospect (Rohan Verma)</span>
-              </button>
-              <button
-                onClick={onOpenQuickActions}
-                className="btn card-hover"
-                style={{
-                  justify: 'flex-start',
-                  height: '42px',
-                  backgroundColor: 'var(--surface-card)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text-main)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '0 14px',
-                  gap: '10px',
-                  boxShadow: 'var(--shadow)'
-                }}
-              >
-                <Calendar size={16} style={{ color: 'var(--success)' }} />
-                <span style={{ fontWeight: 600, fontSize: '13px' }}>Schedule Penthouse Site Viewing</span>
-              </button>
-            </div>
-
-            {/* Team Performance Leaderboard */}
-            <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px dashed var(--border)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                <h4 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Trophy size={16} style={{ color: 'var(--accent)' }} />
-                  Team Performance Leaderboard
-                </h4>
-                <span className="caption-text">Q3 VOLUME</span>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {/* Rank 1: Alex */}
-                <div className="card-hover" style={{
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '10px 14px',
-                  backgroundColor: 'var(--surface-card)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--border)',
-                  boxShadow: 'var(--shadow)'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)', width: '16px' }}>#1</span>
-                    <img
-                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-                      alt="Alex"
-                      style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover' }}
-                    />
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: '13px', color: 'var(--text-main)' }}>Alex Wright</div>
-                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>14 Closed Deals</div>
-                    </div>
-                  </div>
-                  <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-main)' }}>$8.2M</div>
-                </div>
+                  justifyContent: 'center',
+                  gap: '8px',
+                  background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
+                  boxShadow: '0 4px 16px rgba(37, 99, 235, 0.35)'
+                }}
+              >
+                <MessageSquare size={16} />
+                <span>Send Pitch & Video Tour</span>
+              </button>
+            </div>
+          </div>
 
-                {/* Rank 2: Sophia */}
-                <div className="card-hover" style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '10px 14px',
-                  backgroundColor: 'var(--surface-card)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--border)',
-                  boxShadow: 'var(--shadow)'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#94A3B8', width: '16px' }}>#2</span>
-                    <img
-                      src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80"
-                      alt="Sophia"
-                      style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover' }}
-                    />
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: '13px', color: 'var(--text-main)' }}>Sophia Laurent</div>
-                      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>9 Closed Deals</div>
-                    </div>
-                  </div>
-                  <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-main)' }}>$6.1M</div>
-                </div>
-              </div>
+
+        </div>
+      </div>
+
+      {/* Moved Executive Widgets Panel: AI Signals, System Status, Shortcuts & Leaderboard */}
+      <div className="dashboard-widgets-grid" style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: 'var(--space-6)', marginTop: 'var(--space-2)', alignItems: 'start' }}>
+        {/* Left Column: AI Timeline & Realtime Signals */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
+          {/* AI Real-time Detection & Action Timeline Feed */}
+          <div className="card-standard elevation-level-1" style={{
+            padding: '22px',
+            backgroundColor: 'var(--surface-card)',
+            borderRadius: 'var(--radius-lg)',
+            border: '1px solid var(--border)',
+            boxShadow: 'var(--shadow-level-1)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+              <h4 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px', letterSpacing: '-0.02em' }}>
+                <Sparkles size={20} className="pulse-ai" style={{ color: 'var(--accent)' }} />
+                <span>⚡ AI Timeline & Realtime Signals</span>
+              </h4>
+              <span className="badge badge-success" style={{ fontSize: '10px', fontWeight: 700 }}>● Live Stream</span>
             </div>
 
-            {/* AI Real-time Detection & Action Timeline Feed */}
-            <div style={{ marginTop: 'var(--space-6)', paddingTop: 'var(--space-4)', borderTop: '1px solid var(--border-light)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>
-                <h4 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Sparkles size={16} className="pulse-ai" style={{ color: 'var(--accent)' }} />
-                  ⚡ AI Timeline & Realtime Signals
-                </h4>
-                <span className="badge badge-success" style={{ fontSize: '10px', fontWeight: 700 }}>● Live Stream</span>
-              </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', position: 'relative' }}>
+              {/* Event 1: Aarav Mehta Brochure Signal */}
+              <div className="card-hover" style={{
+                padding: '14px 16px',
+                backgroundColor: 'rgba(37, 99, 235, 0.04)',
+                borderRadius: 'var(--radius-md)',
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '12px',
+                position: 'relative'
+              }}>
+                {/* Colored Timeline Status Dot & Lead Avatar */}
+                <div style={{ position: 'relative', flexShrink: 0 }}>
+                  <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+                    alt="Aarav Mehta"
+                    style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #3B82F6', boxShadow: '0 0 10px rgba(59, 130, 246, 0.3)' }}
+                  />
+                  {/* Colored Blue Timeline Dot */}
+                  <span style={{
+                    position: 'absolute',
+                    bottom: '-2px',
+                    right: '-2px',
+                    width: '12px',
+                    height: '12px',
+                    borderRadius: '50%',
+                    backgroundColor: '#3B82F6',
+                    border: '2px solid var(--surface-card)',
+                    boxShadow: '0 0 6px rgba(59, 130, 246, 0.6)'
+                  }} />
+                </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                {/* AI Detection Event 1 (User's Feature Idea!) */}
-                <div className="card-hover" style={{
-                  padding: '12px 14px',
-                  backgroundColor: 'rgba(37, 99, 235, 0.05)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid rgba(37, 99, 235, 0.25)',
-                  boxShadow: 'var(--shadow)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, color: 'var(--accent)' }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '4px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 700, color: 'var(--accent)' }}>
                       <Sparkles size={13} className="pulse-ai" />
-                      <span>AI Detection Signal</span>
+                      <span>AI Signal • Aarav Mehta</span>
                     </div>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-subtle)' }}>9:00 AM</span>
+                    {/* Bolder, Slightly Larger Timestamp */}
+                    <span className="badge" style={{ fontSize: '12.5px', fontWeight: 800, color: '#3B82F6', backgroundColor: 'rgba(37, 99, 235, 0.1)', padding: '2px 8px', borderRadius: '6px' }}>
+                      9:00 AM
+                    </span>
                   </div>
 
-                  <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.3 }}>
-                    AI detected buyer opened brochure 4 times.
+                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.3, marginBottom: '8px' }}>
+                    AI detected buyer opened digital brochure 4 times today.
                   </div>
 
                   <div style={{
-                    padding: '8px 10px',
+                    padding: '8px 12px',
                     backgroundColor: 'var(--surface-card)',
                     borderRadius: '6px',
                     border: '1px solid var(--border)',
@@ -999,45 +1517,70 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
                     gap: '8px',
                     fontSize: '12px'
                   }}>
-                    <span style={{ color: '#F59E0B', fontWeight: 700, fontSize: '11.5px' }}>
-                      💡 Recommended action: Call within 30 minutes
+                    <span style={{ color: '#D97706', fontWeight: 700, fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      💡 Recommended: Call within 30 mins
                     </span>
                     <button
                       onClick={onOpenQuickActions}
                       className="btn btn-primary"
-                      style={{ height: '26px', fontSize: '11px', padding: '0 8px', gap: '4px', flexShrink: 0 }}
+                      style={{ height: '28px', fontSize: '11px', padding: '0 10px', gap: '4px', flexShrink: 0 }}
                     >
                       <Phone size={12} /> Call Now
                     </button>
                   </div>
                 </div>
+              </div>
 
-                {/* AI Detection Event 2 */}
-                <div className="card-hover" style={{
-                  padding: '12px 14px',
-                  backgroundColor: 'var(--surface-card)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--border)',
-                  boxShadow: 'var(--shadow)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, color: '#10B981' }}>
+              {/* Event 2: Marcus Chen Site Tour Completed */}
+              <div className="card-hover" style={{
+                padding: '14px 16px',
+                backgroundColor: 'rgba(16, 185, 129, 0.04)',
+                borderRadius: 'var(--radius-md)',
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '12px',
+                position: 'relative'
+              }}>
+                {/* Colored Green Timeline Dot & Lead Avatar */}
+                <div style={{ position: 'relative', flexShrink: 0 }}>
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+                    alt="Marcus Chen"
+                    style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #10B981', boxShadow: '0 0 10px rgba(16, 185, 129, 0.3)' }}
+                  />
+                  {/* Colored Green Timeline Dot */}
+                  <span style={{
+                    position: 'absolute',
+                    bottom: '-2px',
+                    right: '-2px',
+                    width: '12px',
+                    height: '12px',
+                    borderRadius: '50%',
+                    backgroundColor: '#10B981',
+                    border: '2px solid var(--surface-card)',
+                    boxShadow: '0 0 6px rgba(16, 185, 129, 0.6)'
+                  }} />
+                </div>
+
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '4px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 700, color: '#10B981' }}>
                       <CheckCircle size={13} />
-                      <span>Buyer Site Tour Completed</span>
+                      <span>Tour Completed • Marcus Chen</span>
                     </div>
-                    <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-subtle)' }}>8:15 AM</span>
+                    {/* Bolder, Slightly Larger Timestamp */}
+                    <span className="badge" style={{ fontSize: '12.5px', fontWeight: 800, color: '#10B981', backgroundColor: 'rgba(16, 185, 129, 0.1)', padding: '2px 8px', borderRadius: '6px' }}>
+                      8:15 AM
+                    </span>
                   </div>
 
-                  <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.3 }}>
-                    Marcus Chen completed site tour of Tribeca High-Ceiling Loft.
+                  <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.3, marginBottom: '8px' }}>
+                    Marcus Chen completed site tour of Tribeca High Loft.
                   </div>
 
                   <div style={{
-                    padding: '8px 10px',
-                    backgroundColor: 'var(--surface)',
+                    padding: '8px 12px',
+                    backgroundColor: 'var(--surface-card)',
                     borderRadius: '6px',
                     border: '1px solid var(--border)',
                     display: 'flex',
@@ -1046,57 +1589,162 @@ export function AgentDashboard({ kpis, leads, selectedLead, onSelectLead, onOpen
                     gap: '8px',
                     fontSize: '12px'
                   }}>
-                    <span style={{ color: 'var(--accent)', fontWeight: 600, fontSize: '11.5px' }}>
-                      🎯 Recommended: Send financing pitchbook
+                    <span style={{ color: 'var(--accent)', fontWeight: 700, fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      🎯 Recommended: Send pitchbook
                     </span>
                     <button
                       onClick={onOpenQuickActions}
                       className="btn btn-secondary"
-                      style={{ height: '26px', fontSize: '11px', padding: '0 8px', gap: '4px', flexShrink: 0 }}
+                      style={{ height: '28px', fontSize: '11px', padding: '0 10px', gap: '4px', flexShrink: 0 }}
                     >
                       <Bot size={12} /> Send Pitch
                     </button>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                {/* Zenexa AI Status Summary Card (Placed right after Buyer Site Tour Completed) */}
-                <div style={{
-                  padding: '14px 16px',
-                  backgroundColor: 'var(--surface-card)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--border)',
-                  boxShadow: 'var(--shadow)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '10px'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Sparkles size={16} className="pulse-ai" style={{ color: 'var(--accent)' }} />
-                      <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text-main)' }}>🤖 Zenexa AI Status</span>
-                    </div>
-                    <span className="badge badge-success" style={{ fontSize: '10px', fontWeight: 700, padding: '2px 6px' }}>Live</span>
-                  </div>
+        <div className="dashboard-right-col" style={{ display: 'flex', flexDirection: 'column', gap: '28px', width: '100%' }}>
+          {/* Calendar Timeline Card */}
+          <div className="card-standard elevation-level-1" style={{
+            padding: '16px',
+            backgroundColor: 'var(--surface-card)',
+            borderRadius: 'var(--radius-lg)',
+            border: '1px solid var(--border)',
+            boxShadow: 'var(--shadow-level-1)',
+            width: '100%',
+            boxSizing: 'border-box'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+              <div>
+                <h4 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px', letterSpacing: '-0.02em' }}>
+                  <Calendar size={20} style={{ color: 'var(--accent)' }} />
+                  <span>Calendar Timeline</span>
+                </h4>
+                <p style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px', fontWeight: 600 }}>
+                  Today's Schedule & Meetings
+                </p>
+              </div>
+              <span className="badge badge-accent" style={{ fontSize: '10px', fontWeight: 700 }}>4 Events</span>
+            </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', fontSize: '12px' }}>
-                    <div style={{ padding: '8px 10px', borderRadius: '6px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontWeight: 600 }}>🔥 Hot buyers</span>
-                      <span className="sidebar-ai-pill sidebar-ai-pill-red">4</span>
-                    </div>
-                    <div style={{ padding: '8px 10px', borderRadius: '6px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontWeight: 600 }}>⚡ Follow-ups</span>
-                      <span className="sidebar-ai-pill sidebar-ai-pill-blue">2</span>
-                    </div>
-                    <div style={{ padding: '8px 10px', borderRadius: '6px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontWeight: 600 }}>🏡 Matches</span>
-                      <span className="sidebar-ai-pill sidebar-ai-pill-green">1</span>
-                    </div>
-                    <div style={{ padding: '8px 10px', borderRadius: '6px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontWeight: 600 }}>📍 Site tours completed</span>
-                      <span className="sidebar-ai-pill sidebar-ai-pill-green">3</span>
-                    </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {/* Event 1: 09:00 Call Aarav */}
+              <div className="card-hover" style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '11px 14px',
+                backgroundColor: 'var(--surface)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border)'
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span className="badge" style={{
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    color: 'var(--accent)',
+                    border: '1px solid rgba(37, 99, 235, 0.25)',
+                    fontWeight: 700,
+                    fontSize: '11.5px',
+                    padding: '4px 8px'
+                  }}>
+                    09:00
+                  </span>
+                  <div>
+                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-main)' }}>Call Aarav</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '1px' }}>High-Priority Follow-up Call</div>
                   </div>
                 </div>
+                <span className="badge badge-success" style={{ fontSize: '10px', fontWeight: 700 }}>Done</span>
+              </div>
+
+              {/* Event 2: 11:00 Site Visit */}
+              <div className="card-hover" style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '11px 14px',
+                backgroundColor: 'rgba(16, 185, 129, 0.04)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid rgba(16, 185, 129, 0.25)'
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span className="badge" style={{
+                    backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                    color: '#10B981',
+                    border: '1px solid rgba(16, 185, 129, 0.3)',
+                    fontWeight: 700,
+                    fontSize: '11.5px',
+                    padding: '4px 8px'
+                  }}>
+                    11:00
+                  </span>
+                  <div>
+                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-main)' }}>Site Visit</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '1px' }}>Sky Villa Penthouse 12A</div>
+                  </div>
+                </div>
+                <span className="badge badge-warning" style={{ fontSize: '10px', fontWeight: 700 }}>In Progress</span>
+              </div>
+
+              {/* Event 3: 02:00 Proposal Review */}
+              <div className="card-hover" style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '11px 14px',
+                backgroundColor: 'var(--surface)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border)'
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span className="badge" style={{
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    color: '#F59E0B',
+                    border: '1px solid rgba(245, 158, 11, 0.25)',
+                    fontWeight: 700,
+                    fontSize: '11.5px',
+                    padding: '4px 8px'
+                  }}>
+                    02:00
+                  </span>
+                  <div>
+                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-main)' }}>Proposal Review</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '1px' }}>Tribeca Loft Terms & Pitchbook</div>
+                  </div>
+                </div>
+                <span className="badge" style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-subtle)' }}>Upcoming</span>
+              </div>
+
+              {/* Event 4: 05:30 Client Meeting */}
+              <div className="card-hover" style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '11px 14px',
+                backgroundColor: 'var(--surface)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border)'
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span className="badge" style={{
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    color: '#8B5CF6',
+                    border: '1px solid rgba(139, 92, 246, 0.25)',
+                    fontWeight: 700,
+                    fontSize: '11.5px',
+                    padding: '4px 8px'
+                  }}>
+                    05:30
+                  </span>
+                  <div>
+                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text-main)' }}>Client Meeting</div>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '1px' }}>Rohan Verma & Investors</div>
+                  </div>
+                </div>
+                <span className="badge" style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-subtle)' }}>Upcoming</span>
               </div>
             </div>
           </div>

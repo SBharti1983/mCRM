@@ -16,6 +16,7 @@ import { AiVoiceNoteModal } from './components/AiVoiceNoteModal';
 // Dedicated Mobile Responsive Components (m-prefix)
 import { MHeader } from './components/mobile/mHeader';
 import { MBottomNav } from './components/mobile/mBottomNav';
+import { MSidebarDrawer } from './components/mobile/mSidebarDrawer';
 import { MAgentDashboard } from './components/mobile/mAgentDashboard';
 import { MPipelineBoard } from './components/mobile/mPipelineBoard';
 import { MActivityPage } from './components/mobile/mActivityPage';
@@ -29,6 +30,7 @@ export function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isVoiceNoteOpen, setIsVoiceNoteOpen] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   // 3 Theme Options: 'system' | 'dark' | 'light'
   const [themeMode, setThemeMode] = useState('system');
   const [resolvedTheme, setResolvedTheme] = useState('dark');
@@ -88,57 +90,73 @@ export function App() {
           backgroundColor: 'var(--surface)',
           border: forceMobileView ? '1px solid var(--border)' : 'none',
           borderRadius: forceMobileView ? '24px' : '0',
-          overflow: 'hidden',
+          overflowY: forceMobileView ? 'auto' : 'visible',
+          maxHeight: forceMobileView ? '90vh' : 'none',
+          WebkitOverflowScrolling: 'touch',
           boxShadow: forceMobileView ? '0 20px 50px rgba(0,0,0,0.3)' : 'none',
           position: 'relative'
         }}>
-          {/* Mobile Header (mHeader.jsx with Desktop exit button) */}
+          {/* Mobile Header (MHeader.jsx with compact AI search bar & user profile avatar) */}
           <MHeader
-            themeMode={themeMode}
-            setThemeMode={setThemeMode}
-            resolvedTheme={resolvedTheme}
             onOpenQuickActions={() => setIsQuickActionsOpen(true)}
             forceMobileView={forceMobileView}
             onToggleMobileView={() => setForceMobileView(false)}
+            onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+            onOpenSettings={() => setIsSettingsOpen(true)}
           />
 
-          {/* Mobile Main Canvas */}
-          <main style={{ padding: '16px' }}>
+          {/* Mobile Main Canvas (Full Rich CRM Experience with 100% Page Information & Mobile Responsiveness) */}
+          <main style={{ padding: '12px 10px', paddingBottom: '90px' }}>
             {activeTab === 'dashboard' && (
-              <MAgentDashboard
+              <AgentDashboard
                 kpis={MOCK_KPIS}
                 leads={MOCK_LEADS}
+                selectedLead={selectedLead}
                 onSelectLead={setSelectedLead}
                 onOpenQuickActions={() => setIsQuickActionsOpen(true)}
+                onOpenVoiceNotes={() => setIsVoiceNoteOpen(true)}
               />
             )}
 
             {activeTab === 'pipeline' && (
-              <MPipelineBoard
+              <Deals
                 stages={MOCK_STAGES}
                 leads={MOCK_LEADS}
                 onSelectLead={setSelectedLead}
               />
             )}
 
-            {activeTab === 'leads' && (
-              <MAgentDashboard
-                kpis={MOCK_KPIS}
+            {(activeTab === 'leads' || activeTab === 'nurture_leads' || activeTab === 'lost_leads') && (
+              <Leads
                 leads={MOCK_LEADS}
                 onSelectLead={setSelectedLead}
                 onOpenQuickActions={() => setIsQuickActionsOpen(true)}
+                viewType={activeTab === 'nurture_leads' ? 'nurture' : activeTab === 'lost_leads' ? 'lost' : 'all'}
               />
             )}
 
-            {activeTab === 'activity' && (
-              <MActivityPage
+            {(activeTab === 'inbox' || activeTab === 'call_logs') && (
+              <OmnichannelInbox
+                onSelectLead={setSelectedLead}
+              />
+            )}
+
+            {(activeTab === 'calendar' || activeTab === 'followups' || activeTab === 'site_visits') && (
+              <CalendarPage
+                onOpenQuickActions={() => setIsQuickActionsOpen(true)}
+                onSelectLead={setSelectedLead}
+              />
+            )}
+
+            {(activeTab === 'activity' || activeTab === 'academy') && (
+              <ActivityPage
                 activities={MOCK_ACTIVITIES}
                 onOpenQuickActions={() => setIsQuickActionsOpen(true)}
               />
             )}
 
-            {activeTab === 'inventory' && (
-              <MPipelineBoard
+            {(activeTab === 'inventory' || activeTab === 'projects') && (
+              <Deals
                 stages={MOCK_STAGES}
                 leads={MOCK_LEADS}
                 onSelectLead={setSelectedLead}
@@ -150,7 +168,7 @@ export function App() {
           <MBottomNav
             activeTab={activeTab}
             setActiveTab={setActiveTab}
-            onOpenQuickActions={() => setIsQuickActionsOpen(true)}
+            onToggleMobileSidebar={() => setIsMobileSidebarOpen(prev => !prev)}
           />
         </div>
       ) : (
@@ -262,6 +280,15 @@ export function App() {
           </div>
         </div>
       )}
+
+      {/* Mobile Slide-Over Sidebar Drawer (Triggered on 'More' tap) */}
+      <MSidebarDrawer
+        isOpen={isMobileSidebarOpen}
+        onClose={() => setIsMobileSidebarOpen(false)}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+      />
 
       {/* Lead Detail Slide-over Drawer */}
       <LeadDetailDrawer

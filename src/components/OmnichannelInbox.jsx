@@ -50,9 +50,9 @@ export function OmnichannelInbox({ onSelectLead }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)', width: '100%', height: 'calc(100vh - 120px)' }}>
       {/* Page Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+      <div className="inbox-header-banner" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexShrink: 0, flexWrap: 'wrap', gap: '12px' }}>
         <div>
-          <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.02em', margin: 0 }}>
+          <h1 style={{ fontSize: 'clamp(20px, 3.5vw, 24px)', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.02em', margin: 0 }}>
             Omnichannel Communication Inbox
           </h1>
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
@@ -61,7 +61,7 @@ export function OmnichannelInbox({ onSelectLead }) {
         </div>
 
         {/* Channel Filter Pills */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
           {['all', 'WhatsApp', 'Email', 'Web Chat'].map(ch => (
             <button
               key={ch}
@@ -84,7 +84,7 @@ export function OmnichannelInbox({ onSelectLead }) {
       </div>
 
       {/* Split Inbox Layout */}
-      <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr', gap: 'var(--space-4)', flex: 1, minHeight: 0 }}>
+      <div className="inbox-chat-grid" style={{ display: 'grid', gridTemplateColumns: '340px 1fr', gap: 'var(--space-4)', flex: 1, minHeight: 0 }}>
         {/* Left Thread Roster */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', overflowY: 'auto', paddingRight: '4px' }}>
           {threads.map(thread => (

@@ -30,35 +30,35 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
     {
       title: 'SALES WORKSPACE',
       items: [
-        { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, badge: 'Core', badgeType: 'neutral' },
-        { id: 'pipeline', label: 'Deals', icon: Trello, badge: 'Kanban', badgeType: 'neutral' },
-        { id: 'leads', label: 'Leads', icon: Users, badge: '42', badgeType: 'blue' },
-        { id: 'nurture_leads', label: 'Nurture Leads', icon: UserCheck, badge: '28', badgeType: 'purple' },
-        { id: 'lost_leads', label: 'Lost Leads', icon: UserMinus, badge: '14', badgeType: 'red' }
+        { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, iconEmoji: '📊', badge: 'Core', badgeType: 'purple' },
+        { id: 'pipeline', label: 'Deals', icon: Trello, iconEmoji: '💼', badge: 'Kanban', badgeType: 'neutral' },
+        { id: 'leads', label: 'Leads', icon: Users, iconEmoji: '👥', badge: '42', badgeType: 'blue' },
+        { id: 'nurture_leads', label: 'Nurture Leads', icon: UserCheck, iconEmoji: '👤', badge: '28', badgeType: 'purple' },
+        { id: 'lost_leads', label: 'Lost Leads', icon: UserMinus, iconEmoji: '👤', badge: '14', badgeType: 'red' }
       ]
     },
     {
       title: 'PLANNING',
       items: [
-        { id: 'followups', label: 'Follow-Ups', icon: CalendarCheck, badge: '5 Today', badgeType: 'blue' },
-        { id: 'site_visits', label: 'Site Visits', icon: MapPin, badge: '3 Today', badgeType: 'green' },
-        { id: 'calendar', label: 'Calendar', icon: Calendar, badge: '3 Today', badgeType: 'green' },
-        { id: 'activity', label: 'Activity Log', icon: Activity, badge: '4 Today', badgeType: 'green' }
+        { id: 'followups', label: 'Follow-Ups', icon: CalendarCheck, iconEmoji: '📅', badge: '5 Today', badgeType: 'orange' },
+        { id: 'site_visits', label: 'Site Visits', icon: MapPin, iconEmoji: '📍', badge: '3 Today', badgeType: 'green' },
+        { id: 'calendar', label: 'Calendar', icon: Calendar, iconEmoji: '📅', badge: '3 Today', badgeType: 'indigo' },
+        { id: 'activity', label: 'Activity Log', icon: Activity, iconEmoji: '📈', badge: '4 Today', badgeType: 'green' }
       ]
     },
     {
       title: 'COMMUNICATION',
       items: [
-        { id: 'inbox', label: 'Messages', icon: MessageSquare, badge: '18 New', badgeType: 'blue' },
-        { id: 'call_logs', label: 'Call Logs', icon: PhoneCall, badge: '24 Rec', badgeType: 'green' }
+        { id: 'inbox', label: 'Messages', icon: MessageSquare, iconEmoji: '💬', badge: '18 New', badgeType: 'blue' },
+        { id: 'call_logs', label: 'Call Logs', icon: PhoneCall, iconEmoji: '📞', badge: '24 Rec', badgeType: 'green' }
       ]
     },
     {
       title: 'PROPERTIES & ACADEMY',
       items: [
-        { id: 'projects', label: 'Projects', icon: Building2, badge: '12 Active', badgeType: 'neutral' },
-        { id: 'inventory', label: 'Inventory', icon: BookOpen, badge: '360°', badgeType: 'neutral' },
-        { id: 'academy', label: 'Zenexa Academy', icon: GraduationCap, badge: 'PRO', badgeType: 'purple' }
+        { id: 'projects', label: 'Projects', icon: Building2, iconEmoji: '🏢', badge: '12 Active', badgeType: 'neutral' },
+        { id: 'inventory', label: 'Inventory', icon: BookOpen, iconEmoji: '📖', badge: '360°', badgeType: 'neutral' },
+        { id: 'academy', label: 'Zenexa Academy', icon: GraduationCap, iconEmoji: '🎓', badge: 'PRO', badgeType: 'purple' }
       ]
     }
   ];
@@ -91,7 +91,17 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
             marginBottom: 'var(--space-5)',
             position: 'relative'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+            <div
+              onClick={isCollapsed ? onToggleCollapse : undefined}
+              className={isCollapsed ? 'sidebar-logo-interactive-btn' : ''}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 'var(--space-3)',
+                cursor: isCollapsed ? 'pointer' : 'default'
+              }}
+              title={isCollapsed ? 'Expand Sidebar' : undefined}
+            >
               <div style={{
                 width: '36px',
                 height: '36px',
@@ -117,29 +127,6 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
                 </div>
               )}
             </div>
-
-            {/* Toggle Sidebar Collapse Button (Aligned with Logo Row like Slack) */}
-            <button
-              onClick={onToggleCollapse}
-              className="sidebar-collapse-toggle-btn"
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '6px',
-                border: '1px solid var(--sidebar-border, var(--border))',
-                backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                color: 'var(--sidebar-title)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-                flexShrink: 0
-              }}
-              title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
-            >
-              {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-            </button>
           </div>
 
           {/* Clean Workspace Label */}
@@ -186,12 +173,12 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
                 <div style={{
                   fontSize: '11px',
                   fontWeight: 700,
-                  letterSpacing: '1.4px',
-                  color: 'var(--sidebar-muted)',
+                  letterSpacing: '1.5px',
+                  color: 'var(--sidebar-section-title, var(--sidebar-muted))',
                   textTransform: 'uppercase',
                   paddingLeft: '8px',
                   marginBottom: '4px',
-                  opacity: 0.55
+                  opacity: 0.85
                 }}>
                   {section.title}
                 </div>
@@ -214,6 +201,7 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
                       borderRadius: 'var(--radius-md)',
                       fontSize: 'var(--text-sm)',
                       cursor: 'pointer',
+                      position: 'relative',
                       transition: 'all 0.15s ease'
                     }}
                     title={isCollapsed ? `${item.label} (${item.badge})` : undefined}
@@ -236,6 +224,19 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
                       ) : (
                         <div style={{ width: '40px', flexShrink: 0 }} />
                       )
+                    )}
+
+                    {/* Collapsed Sidebar Rich Hover Tooltip */}
+                    {isCollapsed && (
+                      <div className="sidebar-item-tooltip">
+                        <span style={{ marginRight: '6px' }}>{item.iconEmoji}</span>
+                        <span>{item.label}</span>
+                        {item.badge && (
+                          <span className={`sidebar-badge sidebar-badge-${isActive ? 'active' : item.badgeType}`} style={{ marginLeft: '8px', fontSize: '9.5px', padding: '1px 6px' }}>
+                            {item.badge}
+                          </span>
+                        )}
+                      </div>
                     )}
                   </button>
                 );
@@ -290,31 +291,31 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
             )}
           </div>
 
-          {/* Quick Account Action Buttons: Settings & Logout */}
+          {/* Quick Account Action Buttons: Settings & Logout (Reduced height by 12% to 28px with equal visual weight) */}
           {!isCollapsed ? (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', paddingTop: '6px', borderTop: '1px dashed var(--sidebar-border)' }}>
               <button
                 onClick={onOpenSettings}
                 className="sidebar-settings-btn"
                 style={{
-                  height: '32px',
+                  height: '28px',
                   padding: '0 8px',
                   fontSize: '11px',
                   fontWeight: 600,
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '5px',
+                  gap: '4px',
                   borderRadius: '6px',
-                  backgroundColor: '#F1F5F9',
-                  color: '#334155',
-                  border: '1px solid #E2E8F0',
+                  backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                  color: 'var(--sidebar-title)',
+                  border: '1px solid var(--sidebar-border)',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease'
                 }}
                 title="Agent & System Settings"
               >
-                <Settings size={13} />
+                <Settings size={12} />
                 <span>Settings</span>
               </button>
 
@@ -322,24 +323,24 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
                 onClick={() => alert('Logged out cleanly. Demo session active.')}
                 className="sidebar-logout-btn"
                 style={{
-                  height: '32px',
+                  height: '28px',
                   padding: '0 8px',
                   fontSize: '11px',
                   fontWeight: 600,
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '5px',
+                  gap: '4px',
                   borderRadius: '6px',
-                  backgroundColor: '#FEF2F2',
-                  color: '#DC2626',
-                  border: '1px solid #FCA5A5',
+                  backgroundColor: 'rgba(239, 68, 68, 0.06)',
+                  color: 'var(--sidebar-muted, #94A3B8)',
+                  border: '1px solid rgba(239, 68, 68, 0.15)',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease'
                 }}
                 title="Sign Out"
               >
-                <LogOut size={13} />
+                <LogOut size={12} style={{ color: 'rgba(248, 113, 113, 0.75)' }} />
                 <span>Logout</span>
               </button>
             </div>
@@ -348,18 +349,18 @@ export function Sidebar({ activeTab, setActiveTab, onOpenSettings, isCollapsed =
               <button
                 onClick={onOpenSettings}
                 className="sidebar-settings-btn"
-                style={{ width: '28px', height: '28px', padding: 0, borderRadius: '6px', backgroundColor: '#F1F5F9', color: '#334155', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                style={{ width: '28px', height: '28px', padding: 0, borderRadius: '6px', backgroundColor: 'rgba(255, 255, 255, 0.06)', color: 'var(--sidebar-title)', border: '1px solid var(--sidebar-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                 title="Agent & System Settings"
               >
-                <Settings size={13} />
+                <Settings size={12} />
               </button>
               <button
                 onClick={() => alert('Logged out cleanly. Demo session active.')}
                 className="sidebar-logout-btn"
-                style={{ width: '28px', height: '28px', padding: 0, borderRadius: '6px', backgroundColor: '#FEF2F2', color: '#DC2626', border: '1px solid #FCA5A5', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                style={{ width: '28px', height: '28px', padding: 0, borderRadius: '6px', backgroundColor: 'rgba(239, 68, 68, 0.06)', color: 'rgba(248, 113, 113, 0.75)', border: '1px solid rgba(239, 68, 68, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                 title="Sign Out"
               >
-                <LogOut size={13} />
+                <LogOut size={12} />
               </button>
             </div>
           )}

@@ -17,6 +17,8 @@ import {
   Mail,
   Calendar,
   ChevronDown,
+  ChevronRight,
+  ChevronLeft,
   MoreVertical,
   Building,
   CheckCircle2,
@@ -42,6 +44,63 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
   const [viewMode, setViewMode] = useState('list');
   const [selectedFilter, setSelectedFilter] = useState('all');
 
+  // AI Insights Carousel Data List
+  const aiInsightsList = [
+    {
+      id: 1,
+      badge: '💡 AI Conversion Priority',
+      badgeBg: '#DCFCE7',
+      badgeColor: '#15803D',
+      badgeBorder: '#86EFAC',
+      text: '3 luxury buyers (Rohan, Sophia, Marcus) have >90% intent score & are predicted to close within 7 days.'
+    },
+    {
+      id: 2,
+      badge: '⚠️ SLA Inactivity Warning',
+      badgeBg: '#FEF2F2',
+      badgeColor: '#DC2626',
+      badgeBorder: '#FECACA',
+      text: '2 buyers have had no agent response in over 24 hours — automated outreach recommended.'
+    },
+    {
+      id: 3,
+      badge: '🏠 High Engagement Alert',
+      badgeBg: '#F5F3FF',
+      badgeColor: '#7C3AED',
+      badgeBorder: '#DDD6FE',
+      text: 'Rohan Verma opened Sky Villa Penthouse 12A brochure 4 times in the past 3 hours.'
+    },
+    {
+      id: 4,
+      badge: '⚡ Proposal Tracking',
+      badgeBg: '#EFF6FF',
+      badgeColor: '#2563EB',
+      badgeBorder: '#BFDBFE',
+      text: 'Sophia Laurent reviewed the $5.2M proposal PDF twice today & triggered an AI follow-up alert.'
+    }
+  ];
+
+  const [insightIndex, setInsightIndex] = useState(0);
+  const [isInsightFading, setIsInsightFading] = useState(false);
+
+  // AI Search Placeholder Prompts Rotation List
+  const leadSearchPrompts = [
+    'Search... or ask: Find buyers interested in penthouses',
+    'Search... or ask: Show inactive VIPs',
+    'Search... or ask: Who is likely to close this week?',
+    'Search... or ask: High intent buyers over $5M'
+  ];
+
+  const [leadPromptIndex, setLeadPromptIndex] = useState(0);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setLeadPromptIndex(prev => (prev + 1) % leadSearchPrompts.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [leadSearchPrompts.length]);
+
   // Expanded Leads roster matching the uploaded reference screenshot
   const fullLeadRoster = [
     {
@@ -66,11 +125,11 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
       stage: 'Proposal Sent',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
       timeline: [
-        { time: 'Today, 9:15 AM', text: 'Viewed penthouse brochure 4 times', icon: Eye, color: '#3B82F6' },
-        { time: 'Yesterday, 6:40 PM', text: 'Opened WhatsApp • Responded in 3 mins', icon: MessageSquare, color: '#10B981' },
-        { time: 'Yesterday, 11:20 AM', text: 'Visited property page Sky Villa Penthouse', icon: Building, color: '#8B5CF6' },
-        { time: '3 days ago', text: 'Agent called • Duration: 12 mins', icon: Phone, color: '#F59E0B' },
-        { time: '5 days ago', text: 'Proposal sent • Opened 2 times', icon: FileText, color: '#6366F1' }
+        { time: 'Today, 9:15 AM', text: 'Rohan has viewed the penthouse brochure four times this week. AI predicts a 94% likelihood of booking a site visit within 3 days.', icon: Eye, color: '#3B82F6' },
+        { time: 'Yesterday, 6:40 PM', text: 'Rohan opened WhatsApp proposal & responded in 3 minutes, demonstrating urgent buying intent.', icon: MessageSquare, color: '#10B981' },
+        { time: 'Yesterday, 11:20 AM', text: 'Spent 14 minutes exploring Sky Villa Penthouse 3D interactive floorplans.', icon: Building, color: '#8B5CF6' },
+        { time: '3 days ago', text: 'Agent completed 12-minute phone call covering custom financing options.', icon: Phone, color: '#F59E0B' },
+        { time: '5 days ago', text: 'AI generated personalized proposal email & tracked 2 re-opens.', icon: FileText, color: '#6366F1' }
       ],
       suggestedProperties: [
         {
@@ -124,8 +183,8 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
       stage: 'Site Visit Scheduled',
       avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
       timeline: [
-        { time: 'Today, 10:30 AM', text: 'Requested private tour on Saturday', icon: Calendar, color: '#10B981' },
-        { time: 'Yesterday, 2:15 PM', text: 'Downloaded floorplan PDF', icon: FileText, color: '#3B82F6' }
+        { time: 'Today, 10:30 AM', text: 'Sophia requested a private Saturday walkthrough. AI recommends confirming penthouse access 24h prior.', icon: Calendar, color: '#10B981' },
+        { time: 'Yesterday, 2:15 PM', text: 'Downloaded Miami Waterfront floorplans PDF & shared link with family co-buyer.', icon: FileText, color: '#3B82F6' }
       ],
       suggestedProperties: [
         {
@@ -247,11 +306,39 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
     }
   ];
 
-  const leadRoster = viewType === 'nurture'
+  const baseRoster = viewType === 'nurture'
     ? fullLeadRoster.filter(l => l.category === 'nurture' || l.id === 'lead-1' || l.id === 'lead-2' || l.id === 'lead-4' || l.tagType === 'purple')
     : viewType === 'lost'
     ? fullLeadRoster.filter(l => l.category === 'lost' || l.id === 'lead-3' || l.aiScore < 85)
     : fullLeadRoster;
+
+  const leadRoster = baseRoster.filter(l => {
+    // Search Query Matching
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const matchName = l.name.toLowerCase().includes(q);
+      const matchLoc = l.location.toLowerCase().includes(q);
+      const matchTitle = l.title.toLowerCase().includes(q);
+      const matchBudget = l.budget.toLowerCase().includes(q);
+      const matchTag = l.tag ? l.tag.toLowerCase().includes(q) : false;
+      const matchPenthouse = q.includes('penthouse') ? (l.location.toLowerCase().includes('penthouse') || JSON.stringify(l).toLowerCase().includes('penthouse')) : false;
+      const matchVip = q.includes('vip') ? (l.tag === 'VIP' || l.tagType === 'purple') : false;
+      const matchClose = q.includes('close') ? (parseInt(l.probability) >= 90 || l.aiScore >= 90) : false;
+      const match5m = q.includes('5m') ? (l.budget.includes('5') || l.budget.includes('6') || l.budget.includes('8') || l.budget.includes('10')) : false;
+
+      if (!matchName && !matchLoc && !matchTitle && !matchBudget && !matchTag && !matchPenthouse && !matchVip && !matchClose && !match5m) {
+        return false;
+      }
+    }
+
+    // AI Filter Pill Selection
+    if (selectedFilter === 'high_intent') return l.aiScore >= 90;
+    if (selectedFilter === 'cooling_down') return l.lastContact.includes('1d') || l.lastContact.includes('2d') || l.lastContact.includes('3d') || l.aiScore < 85;
+    if (selectedFilter === 'awaiting_followup') return l.recommendedAction.includes('Call') || l.recommendedAction.includes('Proposal') || l.recommendedAction.includes('Send');
+    if (selectedFilter === 'tour_scheduled') return l.recommendedAction.includes('Tour') || l.stage.includes('Tour') || l.timeline.some(t => t.text.toLowerCase().includes('tour') || t.text.toLowerCase().includes('view'));
+    if (selectedFilter === 'ready_to_close') return parseInt(l.probability) >= 90 || l.stage.includes('Proposal');
+    return true;
+  });
 
   const activeLead = leadRoster.find(l => l.id === selectedLeadId) || leadRoster[0];
 
@@ -271,7 +358,7 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)', width: '100%' }}>
       
       {/* 1. Page Header Bar */}
-      <div style={{
+      <div className="leads-header-banner" style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -280,7 +367,7 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
         paddingBottom: 'var(--space-2)'
       }}>
         <div>
-          <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.02em', margin: 0 }}>
+          <h1 style={{ fontSize: 'clamp(18px, 4vw, 22px)', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.02em', margin: 0 }}>
             {pageTitle}
           </h1>
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0, marginTop: '2px' }}>
@@ -290,25 +377,30 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
 
         {/* Search Bar & Action Buttons */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-          {/* Global Search Bar */}
-          <div style={{ position: 'relative', width: '320px' }}>
-            <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+          {/* Global Search Bar with AI Suggestions */}
+          <div className="leads-search-wrap" style={{ position: 'relative', width: '360px' }}>
+            <Sparkles size={15} className="pulse-ai" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#6366F1', zIndex: 2 }} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search leads by name, location, budget..."
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setTimeout(() => setIsSearchFocused(false), 220)}
+              placeholder={leadSearchPrompts[leadPromptIndex]}
               style={{
                 width: '100%',
                 height: '38px',
                 paddingLeft: '34px',
                 paddingRight: '42px',
                 fontSize: '12px',
+                fontWeight: 600,
                 borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border)',
+                border: isSearchFocused ? '1.5px solid #6366F1' : '1px solid var(--border)',
+                boxShadow: isSearchFocused ? '0 0 14px rgba(99, 102, 241, 0.2)' : 'none',
                 backgroundColor: 'var(--surface-card)',
                 color: 'var(--text-main)',
-                outline: 'none'
+                outline: 'none',
+                transition: 'all 0.2s ease'
               }}
             />
             <span style={{
@@ -325,6 +417,61 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
             }}>
               ⌘K
             </span>
+
+            {/* AI Search Suggestion Dropdown Panel */}
+            {isSearchFocused && !searchQuery && (
+              <div style={{
+                position: 'absolute',
+                top: 'calc(100% + 6px)',
+                left: 0,
+                right: 0,
+                backgroundColor: 'var(--surface-card, #FFFFFF)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid #CBD5E1',
+                boxShadow: '0 12px 32px rgba(0, 0, 0, 0.15)',
+                padding: '10px',
+                zIndex: 40,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4px'
+              }}>
+                <div style={{ fontSize: '10px', fontWeight: 800, color: '#6366F1', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <Sparkles size={11} /> Suggested AI Prompts:
+                </div>
+
+                {[
+                  { text: 'Find buyers interested in penthouses', icon: '🏠' },
+                  { text: 'Show inactive VIPs', icon: '👑' },
+                  { text: 'Who is likely to close this week?', icon: '⚡' },
+                  { text: 'High intent buyers over $5M', icon: '💰' }
+                ].map((sug, idx) => (
+                  <button
+                    key={idx}
+                    onMouseDown={() => setSearchQuery(sug.text)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '7px 10px',
+                      borderRadius: '6px',
+                      border: 'none',
+                      backgroundColor: 'transparent',
+                      color: 'var(--text-main)',
+                      fontSize: '11.5px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      transition: 'background-color 0.15s ease'
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#EFF6FF'}
+                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                  >
+                    <span style={{ fontSize: '13px' }}>{sug.icon}</span>
+                    <span>{sug.text}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Import Leads Button */}
@@ -354,7 +501,7 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
       </div>
 
       {/* 2. Top Metric Cards Row (6 Compact Cards) */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 'var(--space-3)' }}>
+      <div className="leads-filter-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 'var(--space-3)' }}>
         {/* Card 1: AI Queue */}
         <div style={{ padding: '8px 12px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--surface-card)', border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
@@ -434,65 +581,166 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
         </div>
       </div>
 
-      {/* 3. AI Insights Marquee Banner */}
+      {/* 3. AI Insights Carousel Banner */}
       {showInsightsBanner && (
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '10px 16px',
-          borderRadius: 'var(--radius-md)',
-          backgroundColor: '#EFF6FF',
-          border: '1px solid #BFDBFE',
-          fontSize: '12px'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#2563EB' }}>
-              <Sparkles size={15} />
-              <span>AI Insights</span>
+        <div
+          className="ai-insights-carousel"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '10px 16px',
+            borderRadius: 'var(--radius-md)',
+            backgroundColor: '#F8FAFC',
+            border: '1px solid #CBD5E1',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
+            fontSize: '12.5px',
+            position: 'relative',
+            width: '100%',
+            boxSizing: 'border-box',
+            transition: 'all 0.2s ease'
+          }}
+        >
+          {/* Left: Sparkles Header + Slide Content */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 800, color: '#6366F1', flexShrink: 0 }}>
+              <Sparkles size={16} className="pulse-ai" />
+              <span>AI Insight #{insightIndex + 1}:</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#1E293B' }}>
-              <span style={{ color: '#10B981', fontWeight: 700 }}>✓</span>
-              <span><strong>3 buyers</strong> likely to convert today.</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#1E293B' }}>
-              <span style={{ color: '#F59E0B', fontWeight: 700 }}>●</span>
-              <span><strong>2 buyers</strong> have become inactive.</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#1E293B' }}>
-              <span>👁️ <strong>Rohan</strong> has viewed the penthouse 4 times.</span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#1E293B' }}>
-              <span style={{ color: '#10B981', fontWeight: 700 }}>✓</span>
-              <span><strong>Sophia</strong> opened proposal twice.</span>
+
+            {/* Slide Content with Fade Transition */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              opacity: isInsightFading ? 0.2 : 1,
+              transition: 'opacity 0.2s ease',
+              flex: 1,
+              minWidth: 0
+            }}>
+              <span style={{
+                fontSize: '10px',
+                fontWeight: 800,
+                padding: '2px 8px',
+                borderRadius: '9999px',
+                backgroundColor: aiInsightsList[insightIndex].badgeBg,
+                color: aiInsightsList[insightIndex].badgeColor,
+                border: `1px solid ${aiInsightsList[insightIndex].badgeBorder}`,
+                whiteSpace: 'nowrap',
+                flexShrink: 0
+              }}>
+                {aiInsightsList[insightIndex].badge}
+              </span>
+              <span style={{ fontWeight: 600, color: 'var(--text-main)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {aiInsightsList[insightIndex].text}
+              </span>
             </div>
           </div>
-          <button
-            onClick={() => setShowInsightsBanner(false)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B', display: 'flex', alignItems: 'center' }}
-          >
-            <X size={14} />
-          </button>
+
+          {/* Right: Dot Indicators + Nav Controls + Close Button */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
+            {/* Slide Indicator Dots */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+              {aiInsightsList.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => {
+                    setIsInsightFading(true);
+                    setTimeout(() => {
+                      setInsightIndex(idx);
+                      setIsInsightFading(false);
+                    }, 150);
+                  }}
+                  style={{
+                    width: idx === insightIndex ? '16px' : '6px',
+                    height: '6px',
+                    borderRadius: '9999px',
+                    backgroundColor: idx === insightIndex ? '#6366F1' : '#CBD5E1',
+                    border: 'none',
+                    padding: 0,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease'
+                  }}
+                  title={`Go to Insight #${idx + 1}`}
+                />
+              ))}
+            </div>
+
+            {/* Chevron Controls */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+              <button
+                onClick={() => {
+                  setIsInsightFading(true);
+                  setTimeout(() => {
+                    setInsightIndex(prev => (prev - 1 + aiInsightsList.length) % aiInsightsList.length);
+                    setIsInsightFading(false);
+                  }, 150);
+                }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: '2px', display: 'flex', alignItems: 'center' }}
+              >
+                <ChevronLeft size={14} />
+              </button>
+              <button
+                onClick={() => {
+                  setIsInsightFading(true);
+                  setTimeout(() => {
+                    setInsightIndex(prev => (prev + 1) % aiInsightsList.length);
+                    setIsInsightFading(false);
+                  }, 150);
+                }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: '2px', display: 'flex', alignItems: 'center' }}
+              >
+                <ChevronRight size={14} />
+              </button>
+            </div>
+
+            <button
+              onClick={() => setShowInsightsBanner(false)}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B', display: 'flex', alignItems: 'center', padding: '2px' }}
+              title="Dismiss banner"
+            >
+              <X size={14} />
+            </button>
+          </div>
         </div>
       )}
 
       {/* 4. Filter & Toolbar Control Bar */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
-        {/* Filter Pill Buttons */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          {['AI Score ⌄', 'Budget ⌄', 'Location ⌄', 'Stage ⌄', 'Last Contact ⌄', 'Agent ⌄'].map((filterLabel, idx) => (
-            <button
-              key={idx}
-              className="btn btn-outline"
-              style={{ height: '32px', padding: '0 10px', fontSize: '11px', borderRadius: '6px', backgroundColor: 'var(--surface-card)', color: 'var(--text-main)', borderColor: 'var(--border)' }}
-            >
-              {filterLabel}
-            </button>
-          ))}
-          <button className="btn btn-outline" style={{ height: '32px', padding: '0 10px', fontSize: '11px', gap: '5px', borderRadius: '6px' }}>
-            <Filter size={12} />
-            <span>More Filters</span>
-          </button>
+      <div className="leads-filter-toolbar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
+        {/* AI Filter Pill Buttons */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+          {[
+            { id: 'all', label: 'All Leads' },
+            { id: 'high_intent', label: '🔥 High Intent' },
+            { id: 'cooling_down', label: '⚠️ Cooling Down' },
+            { id: 'awaiting_followup', label: '📞 Awaiting Follow-up' },
+            { id: 'tour_scheduled', label: '🏠 Tour Scheduled' },
+            { id: 'ready_to_close', label: '💰 Ready to Close' }
+          ].map((flt) => {
+            const isActive = selectedFilter === flt.id;
+            return (
+              <button
+                key={flt.id}
+                onClick={() => setSelectedFilter(flt.id)}
+                style={{
+                  height: '30px',
+                  padding: '0 12px',
+                  fontSize: '11px',
+                  fontWeight: isActive ? 800 : 600,
+                  borderRadius: '9999px',
+                  backgroundColor: isActive ? '#2563EB' : 'var(--surface-card)',
+                  color: isActive ? '#FFFFFF' : 'var(--text-main)',
+                  border: isActive ? 'none' : '1px solid var(--border)',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  boxShadow: isActive ? '0 2px 8px rgba(37, 99, 235, 0.3)' : 'none',
+                  transition: 'all 0.15s ease'
+                }}
+              >
+                {flt.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Right Controls: Sort & View Mode */}
@@ -538,7 +786,7 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
       </div>
 
       {/* 5. Split View Section (Left Lead Roster + Right Detail Overview Panel) */}
-      <div style={{ display: 'grid', gridTemplateColumns: '440px 1fr', gap: 'var(--space-4)', alignItems: 'start' }}>
+      <div className="leads-split-grid" style={{ display: 'grid', gridTemplateColumns: '440px 1fr', gap: 'var(--space-4)', alignItems: 'start' }}>
         
         {/* Left Column: Lead Cards List */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -555,13 +803,29 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
                   padding: '14px 14px',
                   borderRadius: 'var(--radius-md)',
                   backgroundColor: isSelected ? '#EFF6FF' : 'var(--surface-card)',
-                  border: isSelected ? '1px solid #BFDBFE' : '1px solid var(--border)',
-                  boxShadow: isSelected ? '0 8px 24px rgba(37, 99, 235, 0.12)' : 'var(--shadow)',
-                  transform: isSelected ? 'scale(1.01)' : 'scale(1)',
+                  border: isSelected ? '1.5px solid #60A5FA' : '1px solid var(--border)',
+                  boxShadow: isSelected ? '0 8px 24px rgba(37, 99, 235, 0.12)' : '0 2px 8px rgba(0, 0, 0, 0.03)',
+                  transform: isSelected ? 'scale(1.01)' : 'none',
                   cursor: 'pointer',
-                  transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transition: 'all 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
                   position: 'relative',
                   zIndex: isSelected ? 5 : 1
+                }}
+                onMouseEnter={(e) => {
+                  if (!isSelected) {
+                    e.currentTarget.style.backgroundColor = '#F8FAFC';
+                    e.currentTarget.style.borderColor = '#93C5FD';
+                    e.currentTarget.style.boxShadow = '0 8px 20px rgba(37, 99, 235, 0.12)';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isSelected) {
+                    e.currentTarget.style.backgroundColor = 'var(--surface-card)';
+                    e.currentTarget.style.borderColor = 'var(--border)';
+                    e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.03)';
+                    e.currentTarget.style.transform = 'none';
+                  }
                 }}
               >
                 {/* 4px Blue Left Accent Bar for Selected Row */}
@@ -611,12 +875,27 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
 
                   {/* Right Score & Action Button */}
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
-                    {/* AI Score Badge */}
-                    <div style={{ textAlign: 'right' }}>
-                      <span style={{ fontSize: '14px', fontWeight: 900, color: lead.aiScore >= 90 ? '#10B981' : '#2563EB' }}>
-                        {lead.aiScore}%
-                      </span>
-                      <div style={{ fontSize: '9px', fontWeight: 700, color: '#64748B' }}>AI Score {lead.aiRating}</div>
+                    {/* Hero AI Score Badge */}
+                    <div style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      padding: '4px 10px',
+                      borderRadius: '10px',
+                      backgroundColor: lead.aiScore >= 90 ? '#ECFDF5' : lead.aiScore >= 80 ? '#EFF6FF' : '#FFFBEB',
+                      border: `1px solid ${lead.aiScore >= 90 ? '#A7F3D0' : lead.aiScore >= 80 ? '#BFDBFE' : '#FDE68A'}`,
+                      minWidth: '92px'
+                    }}>
+                      <div style={{ fontSize: '20px', fontWeight: 900, color: lead.aiScore >= 90 ? '#059669' : lead.aiScore >= 80 ? '#2563EB' : '#D97706', lineHeight: 1, letterSpacing: '-0.02em' }}>
+                        {lead.aiScore}
+                      </div>
+                      <div style={{ fontSize: '9.5px', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px', whiteSpace: 'nowrap' }}>
+                        {lead.aiRating.includes('Intent') ? lead.aiRating : `${lead.aiRating} Intent`}
+                      </div>
+                      <div style={{ fontSize: '9px', color: '#F59E0B', marginTop: '1px', letterSpacing: '1px', lineHeight: 1 }}>
+                        {'★'.repeat(lead.aiScore >= 90 ? 5 : lead.aiScore >= 80 ? 4 : 3)}
+                      </div>
                     </div>
 
                     <div style={{ fontSize: '10px', color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '3px' }}>
@@ -625,7 +904,7 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
                     </div>
 
                     {/* Recommended Action Button */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
@@ -657,94 +936,168 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
           })}
         </div>
 
-        {/* Right Column: Selected Lead Detail Overview Panel */}
+        {/* Right Column: Selected Lead Detail Overview Panel (Generous Premium Spacing) */}
         <div style={{
-          padding: '20px 20px',
-          borderRadius: 'var(--radius-md)',
+          padding: '24px 24px',
+          borderRadius: 'var(--radius-lg)',
           backgroundColor: 'var(--surface-card)',
           border: '1px solid var(--border)',
           boxShadow: 'var(--shadow)',
           display: 'flex',
           flexDirection: 'column',
-          gap: '16px'
+          gap: '24px'
         }}>
           {/* Header Row */}
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', paddingBottom: '14px', borderBottom: '1px solid var(--border)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', paddingBottom: '20px', borderBottom: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
               <img
                 src={activeLead.avatar}
                 alt={activeLead.name}
-                style={{ width: '54px', height: '54px', borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--accent)' }}
+                style={{ width: '58px', height: '58px', borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--accent)' }}
               />
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>{activeLead.name}</h2>
+                  <h2 style={{ fontSize: '19px', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>{activeLead.name}</h2>
                   {activeLead.tag && (
-                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', backgroundColor: '#F3E8FF', color: '#8B5CF6' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 9px', borderRadius: '10px', backgroundColor: '#F3E8FF', color: '#8B5CF6' }}>
                       {activeLead.tag}
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '3px' }}>
                   {activeLead.title} • 📍 {activeLead.location}
                 </div>
-                <div style={{ fontSize: '11px', color: 'var(--text-subtle)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ fontSize: '11.5px', color: 'var(--text-subtle)', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '14px' }}>
                   <span>📞 {activeLead.phone}</span>
                   <span>✉️ {activeLead.email}</span>
                 </div>
               </div>
             </div>
 
-            {/* AI Score Badge Top Right */}
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '22px', fontWeight: 900, color: '#10B981' }}>{activeLead.aiScore}%</div>
-              <div style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-muted)' }}>AI Score {activeLead.aiRating}</div>
+            {/* AI Score Badge Top Right (Hero Visual Impact) */}
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '8px 16px',
+              borderRadius: '12px',
+              backgroundColor: activeLead.aiScore >= 90 ? '#ECFDF5' : activeLead.aiScore >= 80 ? '#EFF6FF' : '#FFFBEB',
+              border: `1px solid ${activeLead.aiScore >= 90 ? '#A7F3D0' : activeLead.aiScore >= 80 ? '#BFDBFE' : '#FDE68A'}`,
+              boxShadow: '0 4px 14px rgba(0,0,0,0.04)',
+              minWidth: '106px'
+            }}>
+              <div style={{ fontSize: '28px', fontWeight: 900, color: activeLead.aiScore >= 90 ? '#059669' : activeLead.aiScore >= 80 ? '#2563EB' : '#D97706', lineHeight: 1, letterSpacing: '-0.03em' }}>
+                {activeLead.aiScore}
+              </div>
+              <div style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px', whiteSpace: 'nowrap' }}>
+                {activeLead.aiRating.includes('Intent') ? activeLead.aiRating : `${activeLead.aiRating} Intent`}
+              </div>
+              <div style={{ fontSize: '10.5px', color: '#F59E0B', marginTop: '2px', letterSpacing: '1.5px', lineHeight: 1 }}>
+                {'★'.repeat(activeLead.aiScore >= 90 ? 5 : activeLead.aiScore >= 80 ? 4 : 3)}
+              </div>
             </div>
           </div>
 
           {/* Key Metrics Grid (5 KPI Cards) */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '10px' }}>
-            <div style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
-              <div style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-muted)' }}>Budget</div>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{activeLead.budget}</div>
+          <div className="leads-detail-kpi-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '12px' }}>
+            <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)' }}>Budget</div>
+              <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>{activeLead.budget}</div>
             </div>
-            <div style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
-              <div style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-muted)' }}>Buying Intent</div>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#10B981', marginTop: '2px' }}>{activeLead.intent}</div>
+            <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)' }}>Buying Intent</div>
+              <div style={{ fontSize: '13.5px', fontWeight: 800, color: '#10B981', marginTop: '4px' }}>{activeLead.intent}</div>
             </div>
-            <div style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
-              <div style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-muted)' }}>Timeline</div>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{activeLead.timelineDays}</div>
+            <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)' }}>Timeline</div>
+              <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>{activeLead.timelineDays}</div>
             </div>
-            <div style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
-              <div style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-muted)' }}>Probability</div>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{activeLead.probability}</div>
+            <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)' }}>Probability</div>
+              <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>{activeLead.probability}</div>
             </div>
-            <div style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE' }}>
-              <div style={{ fontSize: '10px', fontWeight: 600, color: '#2563EB' }}>Stage</div>
-              <div style={{ fontSize: '12px', fontWeight: 800, color: '#1D4ED8', marginTop: '2px' }}>{activeLead.stage}</div>
+            <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 600, color: '#2563EB' }}>Stage</div>
+              <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#1D4ED8', marginTop: '4px' }}>{activeLead.stage}</div>
             </div>
           </div>
 
           {/* Sub-split Section: AI Timeline & Actions & Suggested Properties */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', paddingTop: '6px' }}>
+          <div className="leads-detail-split" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', paddingTop: '8px' }}>
             
             {/* Left: AI Timeline */}
-            <div style={{ padding: '14px 14px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
+            <div style={{ padding: '18px 18px', borderRadius: 'var(--radius-lg)', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
                 <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text-main)' }}>AI Timeline</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {activeLead.timeline?.map((item, idx) => {
-                  const ItemIcon = item.icon;
+                  const text = (item.text || '').toLowerCase();
+                  let icon = Clock;
+                  let emoji = '⏱️';
+                  let color = '#2563EB';
+                  let bg = '#EFF6FF';
+                  let border = '#BFDBFE';
+                  let badgeLabel = 'Activity';
+
+                  if (text.includes('proposal') || text.includes('brochure') || text.includes('pdf')) {
+                    icon = FileText; emoji = '📄'; color = '#2563EB'; bg = '#EFF6FF'; border = '#BFDBFE'; badgeLabel = 'Proposal Viewed';
+                  } else if (text.includes('property') || text.includes('penthouse') || text.includes('villa') || text.includes('page')) {
+                    icon = Building; emoji = '🏠'; color = '#7C3AED'; bg = '#F5F3FF'; border = '#DDD6FE'; badgeLabel = 'Property Viewed';
+                  } else if (text.includes('call') || text.includes('agent called') || text.includes('phone')) {
+                    icon = Phone; emoji = '📞'; color = '#059669'; bg = '#ECFDF5'; border = '#A7F3D0'; badgeLabel = 'Call Completed';
+                  } else if (text.includes('whatsapp') || text.includes('chat') || text.includes('responded')) {
+                    icon = MessageSquare; emoji = '💬'; color = '#10B981'; bg = '#DCFCE7'; border = '#86EFAC'; badgeLabel = 'WhatsApp Sent';
+                  } else if (text.includes('ai') || text.includes('email') || text.includes('generated')) {
+                    icon = Sparkles; emoji = '🤖'; color = '#6366F1'; bg = '#EEF2FF'; border = '#C7D2FE'; badgeLabel = 'AI Email Sent';
+                  } else if (text.includes('tour') || text.includes('viewing') || text.includes('visit') || text.includes('schedule')) {
+                    icon = Calendar; emoji = '📅'; color = '#D97706'; bg = '#FEF3C7'; border = '#FDE68A'; badgeLabel = 'Tour Booked';
+                  }
+
+                  const EventIcon = item.icon || icon;
+
                   return (
-                    <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                      <div style={{ width: '24px', height: '24px', borderRadius: '50%', backgroundColor: `${item.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: item.color, flexShrink: 0, marginTop: '2px' }}>
-                        <ItemIcon size={12} />
+                    <div key={idx} style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '10px',
+                      padding: '8px 10px',
+                      borderRadius: '8px',
+                      backgroundColor: 'var(--surface-card, #FFFFFF)',
+                      border: '1px solid var(--border)'
+                    }}>
+                      <div style={{
+                        width: '28px',
+                        height: '28px',
+                        borderRadius: '6px',
+                        backgroundColor: bg,
+                        border: `1px solid ${border}`,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: color,
+                        flexShrink: 0,
+                        marginTop: '1px'
+                      }}>
+                        <EventIcon size={14} />
                       </div>
-                      <div>
-                        <div style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-muted)' }}>{item.time}</div>
-                        <div style={{ fontSize: '11.5px', color: 'var(--text-main)', marginTop: '1px' }}>{item.text}</div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
+                          <span style={{
+                            fontSize: '9.5px',
+                            fontWeight: 700,
+                            padding: '1px 6px',
+                            borderRadius: '4px',
+                            backgroundColor: bg,
+                            color: color,
+                            border: `1px solid ${border}`
+                          }}>
+                            {emoji} {badgeLabel}
+                          </span>
+                          <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text-muted)' }}>{item.time}</span>
+                        </div>
+                        <div style={{ fontSize: '11.5px', color: 'var(--text-main)', marginTop: '3px', fontWeight: 500, lineHeight: '1.3' }}>{item.text}</div>
                       </div>
                     </div>
                   );
@@ -766,27 +1119,104 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
                   <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text-main)' }}>Recommended Next Actions</span>
                   <a href="#actions" onClick={(e) => e.preventDefault()} style={{ fontSize: '10px', fontWeight: 700, color: '#2563EB', textDecoration: 'none' }}>View all actions →</a>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-                  <button className="btn btn-primary" style={{ height: '32px', padding: '0 8px', fontSize: '11px', gap: '5px', borderRadius: '6px', backgroundColor: '#2563EB' }}>
-                    <Phone size={12} />
-                    <span>Call {activeLead.name.split(' ')[0]}</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {/* Primary Hero Action */}
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => alert(`Initiating direct call to ${activeLead.name}...`)}
+                    style={{
+                      height: '38px',
+                      padding: '0 14px',
+                      fontSize: '12.5px',
+                      fontWeight: 800,
+                      gap: '8px',
+                      borderRadius: '8px',
+                      backgroundColor: '#2563EB',
+                      color: '#FFFFFF',
+                      boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: '100%',
+                      cursor: 'pointer',
+                      border: 'none'
+                    }}
+                  >
+                    <Phone size={15} />
+                    <span>Primary Action: Call {activeLead.name.split(' ')[0]}</span>
                   </button>
-                  <button className="btn btn-outline" style={{ height: '32px', padding: '0 8px', fontSize: '11px', gap: '5px', borderRadius: '6px' }}>
-                    <FileText size={12} />
-                    <span>Send Proposal</span>
-                  </button>
-                  <button className="btn btn-outline" style={{ height: '32px', padding: '0 8px', fontSize: '11px', gap: '5px', borderRadius: '6px' }}>
-                    <Calendar size={12} />
-                    <span>Schedule Tour</span>
-                  </button>
-                  <button className="btn btn-outline" style={{ height: '32px', padding: '0 8px', fontSize: '11px', gap: '5px', borderRadius: '6px' }}>
-                    <Bot size={12} />
-                    <span>Generate AI Email</span>
-                  </button>
-                  <button className="btn btn-outline" style={{ height: '32px', padding: '0 8px', fontSize: '11px', gap: '5px', borderRadius: '6px', gridColumn: 'span 2' }}>
-                    <MessageSquare size={12} />
-                    <span>Send WhatsApp</span>
-                  </button>
+
+                  {/* Secondary Action Buttons Grid */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
+                    <button
+                      className="btn btn-outline"
+                      onClick={() => alert(`Generating personalized proposal for ${activeLead.name}...`)}
+                      style={{
+                        height: '32px',
+                        padding: '0 6px',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        gap: '5px',
+                        borderRadius: '6px',
+                        backgroundColor: 'var(--surface-card, #FFFFFF)',
+                        border: '1px solid var(--border)',
+                        color: 'var(--text-main)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <FileText size={13} style={{ color: '#2563EB' }} />
+                      <span>Proposal</span>
+                    </button>
+
+                    <button
+                      className="btn btn-outline"
+                      onClick={() => alert(`Drafting AI email for ${activeLead.name}...`)}
+                      style={{
+                        height: '32px',
+                        padding: '0 6px',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        gap: '5px',
+                        borderRadius: '6px',
+                        backgroundColor: 'var(--surface-card, #FFFFFF)',
+                        border: '1px solid var(--border)',
+                        color: 'var(--text-main)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <Sparkles size={13} style={{ color: '#6366F1' }} />
+                      <span>Email</span>
+                    </button>
+
+                    <button
+                      className="btn btn-outline"
+                      onClick={() => alert(`Opening WhatsApp chat with ${activeLead.name}...`)}
+                      style={{
+                        height: '32px',
+                        padding: '0 6px',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        gap: '5px',
+                        borderRadius: '6px',
+                        backgroundColor: 'var(--surface-card, #FFFFFF)',
+                        border: '1px solid var(--border)',
+                        color: 'var(--text-main)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <MessageSquare size={13} style={{ color: '#10B981' }} />
+                      <span>WhatsApp</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -796,7 +1226,7 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
                   <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text-main)' }}>Suggested Properties</span>
                   <a href="#properties" onClick={(e) => e.preventDefault()} style={{ fontSize: '10px', fontWeight: 700, color: '#2563EB', textDecoration: 'none' }}>View all properties →</a>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                <div className="leads-properties-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                   {activeLead.suggestedProperties?.map((prop) => (
                     <div key={prop.id} style={{ borderRadius: '6px', overflow: 'hidden', backgroundColor: 'var(--surface-card)', border: '1px solid var(--border)' }}>
                       <div style={{ position: 'relative', height: '64px' }}>
@@ -822,34 +1252,6 @@ export function Leads({ leads = [], onSelectLead, onOpenQuickActions, viewType =
         </div>
 
       </div>
-
-      {/* 6. Floating AI Copilot Button (Bottom Right) */}
-      <button
-        onClick={() => onOpenQuickActions && onOpenQuickActions()}
-        style={{
-          position: 'fixed',
-          bottom: '24px',
-          right: '24px',
-          height: '44px',
-          padding: '0 18px',
-          borderRadius: '9999px',
-          background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)',
-          color: '#FFFFFF',
-          fontSize: '13px',
-          fontWeight: 800,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          border: 'none',
-          boxShadow: '0 8px 25px rgba(37, 99, 235, 0.45)',
-          cursor: 'pointer',
-          zIndex: 100
-        }}
-      >
-        <Sparkles size={16} className="pulse-ai" />
-        <span>AI Copilot</span>
-        <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#EF4444', border: '1px solid #FFFFFF' }} />
-      </button>
 
     </div>
   );

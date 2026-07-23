@@ -6,8 +6,8 @@ import React from 'react';
 export function SparklineChart({
   data = [30, 45, 35, 65, 55, 80, 95],
   color = 'var(--accent)',
-  height = 28,
-  width = 80,
+  height = 52,
+  width = 100,
   type = 'area', // 'area' | 'bar'
   className = '',
   style = {}
@@ -60,15 +60,17 @@ export function SparklineChart({
   const areaPath = `${linePath} L ${width},${height} L 0,${height} Z`;
   const lastPoint = coords[coords.length - 1];
 
-  const gradientId = `sparkline-grad-${Math.random().toString(36).substring(2, 9)}`;
+  // Stable gradient ID based on color
+  const safeColorId = String(color).replace(/[^a-zA-Z0-9]/g, '');
+  const gradientId = `sparkline-grad-${safeColorId || 'default'}`;
 
   return (
     <div className={`sparkline-area-container ${className}`} style={{ display: 'inline-flex', alignItems: 'center', position: 'relative', height: `${height}px`, width: `${width}px`, ...style }}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ overflow: 'visible' }}>
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color.startsWith('var') ? '#2563EB' : color} stopOpacity="0.35" />
-            <stop offset="100%" stopColor={color.startsWith('var') ? '#2563EB' : color} stopOpacity="0.0" />
+            <stop offset="0%" stopColor={color.startsWith('var') ? '#2563EB' : color} stopOpacity="0.4" />
+            <stop offset="100%" stopColor={color.startsWith('var') ? '#2563EB' : color} stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
@@ -80,14 +82,9 @@ export function SparklineChart({
           d={linePath}
           fill="none"
           stroke={color}
-          strokeWidth="2"
+          strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          style={{
-            strokeDasharray: '200',
-            strokeDashoffset: '0',
-            transition: 'stroke-dashoffset 1s ease-out'
-          }}
         />
 
         {/* Active Glow Endpoint */}
@@ -97,10 +94,6 @@ export function SparklineChart({
             cy={lastPoint.y}
             r="3"
             fill={color}
-            style={{
-              boxShadow: '0 0 8px currentColor',
-              animation: 'pulseGlow 2s infinite'
-            }}
           />
         )}
       </svg>

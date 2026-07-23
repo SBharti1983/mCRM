@@ -12,6 +12,10 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
 
   if (!lead) return null;
 
+  const intentScore = lead.intentScore ?? lead.aiScore ?? 92;
+  const matchedProps = lead.matchedProperties || lead.suggestedProperties || [];
+  const timelineItems = lead.timeline || [];
+
   return (
     <div style={{
       position: 'fixed',
@@ -23,7 +27,7 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
       justifyContent: 'flex-end',
       animation: 'fadeIn 0.2s ease'
     }}>
-      <div style={{
+      <div className="lead-drawer-panel" style={{
         width: '560px',
         height: '100vh',
         backgroundColor: 'var(--surface-card)',
@@ -40,9 +44,9 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-6)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, paddingRight: '12px' }}>
               <span className="badge badge-success" style={{ fontWeight: 700 }}>
-                Intent Fit: <AnimatedNumber value={`${lead.intentScore}%`} />
+                Intent Fit: <AnimatedNumber value={`${intentScore}%`} />
               </span>
-              <ProgressBar value={lead.intentScore} height="6px" style={{ flex: 1, maxWidth: '160px' }} />
+              <ProgressBar value={intentScore} height="6px" style={{ flex: 1, maxWidth: '160px' }} />
             </div>
             <button onClick={onClose} className="btn btn-ghost" style={{ width: '36px', height: '36px', padding: 0 }}>
               <X size={20} />
@@ -53,7 +57,7 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)', marginBottom: 'var(--space-6)' }}>
             <div style={{ position: 'relative', flexShrink: 0 }} title="🟢 Available">
               <img
-                src={lead.avatar}
+                src={lead.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'}
                 alt={lead.name}
                 style={{
                   width: '64px',
@@ -91,7 +95,7 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
           </div>
 
           {/* 1-TAP QUICK ACTIONS BAR */}
-          <div style={{
+          <div className="lead-drawer-actions" style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
             gap: 'var(--space-3)',
@@ -130,26 +134,74 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
               <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Sparkles size={14} className="pulse-ai" /> 🎯 AI Recommendation
+                <Sparkles size={14} className="sparkle-periodic" /> 🎯 AI Recommendation
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span className="badge badge-accent" style={{ fontSize: '10px' }}>🤖 AI Generated</span>
                 <AIConfidenceRing value={96.4} size={18} strokeWidth={2.5} />
-                <button
-                  onClick={() => setIsWhyOpen(true)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#3B82F6',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    textDecoration: 'underline',
-                    padding: 0
-                  }}
-                >
-                  Why?
-                </button>
+                <div className="ai-tooltip-container">
+                  <button
+                    onClick={() => setIsWhyOpen(true)}
+                    style={{
+                      background: 'rgba(37, 99, 235, 0.08)',
+                      border: '1px solid rgba(37, 99, 235, 0.25)',
+                      color: '#2563EB',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      padding: '2px 8px',
+                      borderRadius: '6px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px'
+                    }}
+                  >
+                    <span>✨</span>
+                    <span>View AI Reason</span>
+                  </button>
+
+                  <div className="ai-tooltip-popup" style={{
+                    position: 'absolute',
+                    bottom: 'calc(100% + 8px)',
+                    right: 0,
+                    width: '220px',
+                    padding: '12px 14px',
+                    backgroundColor: '#0F172A',
+                    color: '#F8FAFC',
+                    borderRadius: '10px',
+                    border: '1px solid rgba(37, 99, 235, 0.4)',
+                    boxShadow: '0 12px 30px rgba(0, 0, 0, 0.45)',
+                    fontSize: '11.5px',
+                    lineHeight: 1.4,
+                    zIndex: 9999,
+                    pointerEvents: 'none',
+                    opacity: 0,
+                    visibility: 'hidden',
+                    transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
+                  }}>
+                    <div style={{ fontWeight: 700, color: '#60A5FA', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span>🤖</span> AI matched this buyer because:
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', color: '#CBD5E1', fontSize: '11px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>• Budget fits property</span>
+                        <span style={{ color: '#10B981', fontWeight: 800 }}>+32%</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>• Preferred location</span>
+                        <span style={{ color: '#10B981', fontWeight: 800 }}>+28%</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>• Similar past inquiries</span>
+                        <span style={{ color: '#10B981', fontWeight: 800 }}>+18%</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>• Recent activity</span>
+                        <span style={{ color: '#10B981', fontWeight: 800 }}>+16%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <p style={{ fontSize: '13px', color: 'var(--text-main)', margin: '4px 0 10px 0', lineHeight: 1.4 }}>
@@ -194,33 +246,87 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
                 cursor: 'pointer'
               }}
             >
-              Matched Inventory ({lead.matchedProperties.length})
+              Matched Inventory ({matchedProps.length})
             </button>
           </div>
 
-          {/* Tab Content 1: Timeline */}
+          {/* Tab Content 1: Timeline with Semantic Icons & Visual Tags */}
           {activeTab === 'timeline' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-              {lead.timeline.map((item) => (
-                <div key={item.id} style={{ display: 'flex', gap: 'var(--space-3)', paddingBottom: 'var(--space-4)', borderBottom: '1px solid var(--border-light)' }}>
-                  <div style={{
-                    width: '32px',
-                    height: '32px',
-                    borderRadius: '50%',
-                    backgroundColor: 'var(--accent-light)',
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+              {timelineItems.map((item, idx) => {
+                const text = (item.text || '').toLowerCase();
+                let icon = Clock;
+                let emoji = '⏱️';
+                let color = '#2563EB';
+                let bg = '#EFF6FF';
+                let border = '#BFDBFE';
+                let badgeLabel = 'Activity';
+
+                if (text.includes('proposal') || text.includes('brochure') || text.includes('pdf')) {
+                  icon = FileText; emoji = '📄'; color = '#2563EB'; bg = '#EFF6FF'; border = '#BFDBFE'; badgeLabel = 'Proposal Viewed';
+                } else if (text.includes('property') || text.includes('penthouse') || text.includes('villa') || text.includes('page')) {
+                  icon = Building; emoji = '🏠'; color = '#7C3AED'; bg = '#F5F3FF'; border = '#DDD6FE'; badgeLabel = 'Property Viewed';
+                } else if (text.includes('call') || text.includes('agent called') || text.includes('phone')) {
+                  icon = Phone; emoji = '📞'; color = '#059669'; bg = '#ECFDF5'; border = '#A7F3D0'; badgeLabel = 'Call Completed';
+                } else if (text.includes('whatsapp') || text.includes('chat') || text.includes('responded')) {
+                  icon = MessageSquare; emoji = '💬'; color = '#10B981'; bg = '#DCFCE7'; border = '#86EFAC'; badgeLabel = 'WhatsApp Sent';
+                } else if (text.includes('ai') || text.includes('email') || text.includes('generated')) {
+                  icon = Sparkles; emoji = '🤖'; color = '#6366F1'; bg = '#EEF2FF'; border = '#C7D2FE'; badgeLabel = 'AI Email Sent';
+                } else if (text.includes('tour') || text.includes('viewing') || text.includes('visit') || text.includes('schedule')) {
+                  icon = Calendar; emoji = '📅'; color = '#D97706'; bg = '#FEF3C7'; border = '#FDE68A'; badgeLabel = 'Tour Booked';
+                }
+
+                const EventIcon = item.icon || icon;
+
+                return (
+                  <div key={item.id || idx} style={{
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--accent)'
+                    alignItems: 'flex-start',
+                    gap: '12px',
+                    padding: '10px 12px',
+                    borderRadius: '10px',
+                    backgroundColor: 'var(--surface-hover, #F8FAFC)',
+                    border: '1px solid var(--border)',
+                    transition: 'all 0.15s ease'
                   }}>
-                    <Clock size={16} />
+                    <div style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '8px',
+                      backgroundColor: bg,
+                      border: `1px solid ${border}`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: color,
+                      fontSize: '14px',
+                      flexShrink: 0,
+                      marginTop: '2px'
+                    }}>
+                      <EventIcon size={16} />
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
+                        <span style={{
+                          fontSize: '10px',
+                          fontWeight: 700,
+                          padding: '1px 7px',
+                          borderRadius: '4px',
+                          backgroundColor: bg,
+                          color: color,
+                          border: `1px solid ${border}`
+                        }}>
+                          {emoji} {badgeLabel}
+                        </span>
+                        <span style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--text-muted)' }}>{item.time}</span>
+                      </div>
+                      <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-main)', marginTop: '4px', lineHeight: '1.4' }}>
+                        {item.text}
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: '12px', color: 'var(--text-subtle)' }}>{item.time}</div>
-                    <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-main)', marginTop: '2px' }}>{item.text}</div>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
 
               {/* Add Quick Note Form */}
               <div style={{ marginTop: 'var(--space-4)' }}>
@@ -245,7 +351,7 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
           {/* Tab Content 2: Matched Properties */}
           {activeTab === 'properties' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-              {lead.matchedProperties.map((prop, idx) => (
+              {matchedProps.map((prop, idx) => (
                 <div key={idx} style={{
                   padding: 'var(--space-4)',
                   borderRadius: 'var(--radius-md)',
@@ -260,20 +366,20 @@ export function LeadDetailDrawer({ lead, onClose, onOpenQuickActions }) {
                     <span>{prop.location}</span>
                     <span>•</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontWeight: 600, color: 'var(--text-main)' }}>
-                      🛏 {prop.beds} Beds
+                      🛏 {prop.beds || prop.specs?.split('•')[0] || '4'}
                     </span>
                     <span>•</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontWeight: 600, color: 'var(--text-main)' }}>
-                      🛁 {prop.baths} Baths
+                      🛁 {prop.baths || prop.specs?.split('•')[1] || '4'}
                     </span>
                     <span>•</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontWeight: 600, color: 'var(--text-main)' }}>
-                      📐 {prop.sqft}
+                      📐 {prop.sqft || prop.specs?.split('•')[2] || '4,500 sqft'}
                     </span>
                   </div>
                   <button onClick={onOpenQuickActions} className="btn btn-secondary" style={{ width: '100%', height: '34px', fontSize: '12px' }}>
                     <Sparkles size={14} style={{ color: 'var(--accent)' }} />
-                    Send Digital Brochure to {lead.name.split(' ')[0]}
+                    Send Digital Brochure to {lead.name ? lead.name.split(' ')[0] : 'Client'}
                   </button>
                 </div>
               ))}
